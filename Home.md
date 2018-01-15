@@ -1,5 +1,6 @@
 Welcome to the W2Dynamics Documentation!
 
+
 - [Installation](Installation)
 - Complete and working Examples
   - [Ferromagnetic bcc Iron, a comparison between Density-Density, Kanamori and full-Coulomb interaction](Examples/Iron)
