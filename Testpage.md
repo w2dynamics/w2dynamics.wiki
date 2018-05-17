@@ -16,6 +16,14 @@ here another:
 
 (this here before is the best!)
 
+How to get it:
+
+- Go to https://www.codecogs.com/eqnedit.php
+- change to svg and size 12
+- copy image location and insert as picture here:
+
+![](https://latex.codecogs.com/svg.latex?%5Clarge%20x%20%3D%20a_0%20&plus;%20%5Cfrac%7B1%7D%7Ba_1%20&plus;%20%5Cfrac%7B1%7D%7Ba_2%20&plus;%20%5Cfrac%7B1%7D%7Ba_3%20&plus;%20a_4%7D%7D%7D)```
+
 another style:
 
 ![](https://latex.codecogs.com/svg.latex?%5Cfn_cs%20%5Clarge%20%5Cmathcal%7BW%7D%28A%2Cf%29%3D%28T%2C%5Cbar%7Bf%7D%29)
