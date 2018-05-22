@@ -71,7 +71,7 @@ Use above instructions, but instead of `cmake ..`, use the following:
             -DBLAS_LIBRARIES=/opt/OpenBLAS/lib/libopenblas.so \
             -DLAPACK_LIBRARIES=/opt/OpenBLAS/lib/libopenblas.so ..
 
-Note that the cmake line above may also be used by people using Anaconda to point cmake to their $ANACONDA_HOME by replacing /opt/python with $ANACONDA_HOME .
+Note that the cmake line above may also be used by people using Anaconda to point cmake to their `$ANACONDA_HOME` by replacing `/opt/python` with `$ANACONDA_HOME` .
 
 ## ifort and OpenBLAS(ifort currently not working(Aug. 2017))
 
