@@ -1,5 +1,6 @@
 # General Instructions
 Here's how to install w2dynamics. These instruction should work on any standard desktop machine that feature a Fortran compiler and a lapack implementation in a common location.
+
 ## Prerequisites
 - cmake > 2.8.5 (REQUIRED)
 - Fortran-90 compatible Fortran compiler (REQUIRED)
@@ -17,6 +18,8 @@ Here's how to install w2dynamics. These instruction should work on any standard 
 - python-configobj (OPTIONAL)
 
 Basically the installer should take care that all the necessary prerequisites are available. The installer will take care of those missing dependencies that are marked as optional. To do that it either uses python-pip or installs it if it's not available. For that magic to work further packages might be required, e.g. a python that can execute pip, ca-certificates, python development libraries(that's python-dev on Debian)and curl or wget.
+
+## Installation
 Having said that the actual configuration and installation step is as follows:
 In the w2dynamics source directory you do:
 
