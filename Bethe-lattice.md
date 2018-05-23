@@ -4,6 +4,8 @@ In this tutorial the one-particle Green's function and the spectral function for
 
 ---
 
+#### The model
+
 The single-orbital Hubbard model in mixed momentum- real-space formulation is given by:
 
 ![](https://latex.codecogs.com/svg.latex?%5Clarge%20%5Chat%7BH%7D_%7B%5Cmathrm%7Bhubbard%7D%7D%20%3D%20%5Csum_%7Bk%20%5Csigma%7D%5E%7B%5Cmathrm%7BBZ%7D%7D%20%5Cvarepsilon_%7B%5Cvec%7Bk%7D%7D%20%5Chat%7Bc%7D%5E%5Cdagger_%7B%5Cvec%7Bk%7D%20%5Csigma%7D%20%5Chat%7Bc%7D_%7B%5Cvec%7Bk%7D%20%5Csigma%7D%20&plus;%20%5Csum_%7Bi%7D%5EN%20U%20%5Chat%7Bn%7D_%7Bi%5Cuparrow%7D%20%5Chat%7Bn%7D_%7Bi%5Cdownarrow%7D)
@@ -20,6 +22,8 @@ The dispersion relation for the Bethe-lattice in infinite dimensions with neares
 with half-bandwidth ![](https://latex.codecogs.com/svg.latex?%5Csmall%20D%3D4t).
 
 ---
+
+#### The calculation
 
 The Parameters.in file for the DMFT iterations may have the following form (relative order of parameters within groups is not relevant):
 
@@ -61,3 +65,13 @@ Niw = 1000                      # no. of positive Matsubara frequencies for the 
 NLegMax = 30                    # no. of Legendre coefficient for the 1P GF
 NLegOrder = 30                  # no. of Legendre coefficient for the 1P GF used in DMFT loop
 ```
+In order to profit from the trivial parallelization of Monte Carlo, we execute *w2dynamics* on several cores/nodes:
+```bash
+mpirun -np 4 DMFT.py
+```
+
+---
+
+#### Plotting the results
+
+The first thing to to is to check, if the calculation has converged. Therefore we look at the chemical potential (in this case it is fixed), the number of electrons in the system, and the self-energy.
