@@ -75,3 +75,61 @@ mpirun -np 4 DMFT.py
 #### Plotting the results
 
 The first thing to to is to check, if the calculation has converged. Therefore we look at the chemical potential (in this case it is fixed), the number of electrons in the system, and the self-energy.
+
+
+
+
+```
+hgrep latest mu
+```
+```bash
+#U_2.0-2018-05-23-Wed-15-27-48.hdf5 mu
+#iter             value
+dmft-001              1
+dmft-002              1
+dmft-003              1
+dmft-004              1
+dmft-005              1
+dmft-006              1
+dmft-007              1
+dmft-008              1
+dmft-009              1
+dmft-010              1
+finish                1
+```
+
+```
+hgrep latest imp-electrons
+```
+```
+#U_2.0-2018-05-23-Wed-15-27-48.hdf5 imp-electrons
+#iter    ineq          value         error
+dmft-001    1       0.918415    0.00214956
+dmft-002    1       0.952225    0.00231566
+dmft-003    1       0.978965    0.00371206
+dmft-004    1        0.98593    0.00223256
+dmft-005    1       0.993715    0.00242058
+dmft-006    1        0.99961    0.00221964
+dmft-007    1       0.998935    0.00290226
+dmft-008    1        1.00429    0.00147018
+dmft-009    1        1.00303    0.00286178
+dmft-010    1       0.998715    0.00117463
+```
+
+Plot the last iterations of the self-energy with a gnuplot script 
+
+```
+# plot_siw.gnu
+set xrange [-10:10]
+p \
+'< hgrep latest siw 8 1 3 1' u 5:7 w l,\
+'< hgrep latest siw 9 1 4 1' u 5:7 w l,\
+'< hgrep latest siw 10 1 5 1' u 5:7 w l
+```
+
+called by
+
+```
+gnuplot --persist plot_siw.gnu
+```
+
