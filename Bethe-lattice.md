@@ -133,3 +133,4 @@ called by
 gnuplot --persist plot_siw.gnu
 ```
 
+![](https://upload.wikimedia.org/wikipedia/commons/c/c3/Photon_self-energy_diagram.svg)
