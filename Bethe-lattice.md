@@ -121,10 +121,15 @@ Plot the last iterations of the self-energy with a gnuplot script
 ```
 # plot_siw.gnu
 set xrange [-10:10]
+set xlabel "iw_n"
+set ylabel "{/Symbol S}"
 p \
-'< hgrep latest siw 8 1 3 1' u 5:7 w l,\
-'< hgrep latest siw 9 1 4 1' u 5:7 w l,\
-'< hgrep latest siw 10 1 5 1' u 5:7 w l
+'< hgrep latest siw 8 1 1 1' u 5:6 w l lw 3,\
+'< hgrep latest siw 9 1 1 1' u 5:6 w l lw 3,\
+'< hgrep latest siw 10 1 1 1' u 5:6 w l lw 3,\
+'< hgrep latest siw 8 1 1 1' u 5:7 w l lw 3,\
+'< hgrep latest siw 9 1 1 1' u 5:7 w l lw 3,\
+'< hgrep latest siw 10 1 1 1' u 5:7 w l lw 3
 ```
 
 called by
