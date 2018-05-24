@@ -72,12 +72,9 @@ mpirun -np 4 DMFT.py
 
 ---
 
-#### Plotting the results
+#### Checking for convergence
 
 The first thing to to is to check, if the calculation has converged. Therefore we look at the chemical potential (in this case it is fixed), the number of electrons in the system, and the self-energy.
-
-
-
 
 ```
 hgrep latest mu
