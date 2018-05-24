@@ -33,7 +33,7 @@ The Parameters.in file for the DMFT iterations may have the following form (rela
   half-bandwidth = 2.,          # half bandwidth of Bethe DOS
   beta = 50                     # inverse temperature
   NAt = 1                       # no. of atoms; identical to [Atoms] subsections
-  mu = 0.0                      # chemical potential
+  mu = 1.0                      # chemical potential
   EPSN = 0.0                    # chemical potential search, 0-> disabled
   DMFTsteps = 2                 # no. of DMFT steps
   magnetism = para              # paramagnetic calculation
@@ -47,7 +47,7 @@ The Parameters.in file for the DMFT iterations may have the following form (rela
 [[1]]
   Nd = 1
   Hamiltonian = Density         # local interaction (Density,Kanamori,Coulomb)
-  Udd = 0.0                     # intra-orbital Coulomb U
+  Udd = 2.0                     # intra-orbital Coulomb U
   Jdd = 0.0                     # Hund coupling J
   Vdd = 0.0                     # inter-orbital Coulomb V
   QuantumNumbers = Nt Szt Azt   # conserved quantities; Nt = number of electrons, 
@@ -113,7 +113,7 @@ dmft-009    1        1.00303    0.00286178
 dmft-010    1       0.998715    0.00117463
 ```
 
-Plot the last iterations of the self-energy with a gnuplot script 
+Plot the last three iterations of the real and imaginary part of the self-energy with a gnuplot script 
 
 ```
 # plot_siw.gnu
