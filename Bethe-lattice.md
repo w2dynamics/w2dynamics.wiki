@@ -65,6 +65,17 @@ The Parameters.in file for the DMFT iterations may have the following form (rela
   NLegMax = 30                    # no. of Legendre coefficient for the 1P GF
   NLegOrder = 30                  # no. of Legendre coefficient for the 1P GF used in DMFT loop
 ```
+
+Here a calculation with fixed chemical potential is performed (EPSN=0.0 and mu=1.0). We use the relation for half-filling for symmetric denisty of states: 
+
+![](https://latex.codecogs.com/png.latex?%5Cmu_%7B%5Cmathrm%7BHF%7D%7D%3D%282%20N_%7B%5Cmathrm%7Borb%7D%7D-1%29%20%5Cfrac%7B1%7D%7B2%7D%20U%20-%20%28N_%7B%5Cmathrm%7Borb%7D%7D-1%29%5Cfrac%7B5%7D%7B2%7D%20J)
+
+For one orbital this simplifies to ![](https://latex.codecogs.com/png.latex?%5Csmall%20%5Cmu_%7B%5Cmathrm%7BHF%7D%7D%3DU/2).
+
+<!--
+\mu_{\mathrm{HF}}=(2 N_{\mathrm{orb}}-1) \frac{1}{2} U - (N_{\mathrm{orb}}-1)\frac{5}{2} J
+-->
+
 In order to profit from the trivial parallelization of Monte Carlo, we execute *w2dynamics* on several cores/nodes:
 ```bash
 mpirun -np 4 DMFT.py
