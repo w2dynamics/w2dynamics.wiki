@@ -133,4 +133,4 @@ called by
 gnuplot --persist plot_siw.gnu
 ```
 
-![](https://image.ibb.co/fasWrT/siw.png)
+![](https://image.ibb.co/f4eUd8/bethe_1.png)
