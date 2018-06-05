@@ -1,10 +1,8 @@
-## Bethe lattice
-
 In this tutorial the one-particle Green's function and the spectral function for the single-orbital Hubbard model is calculated using *w2dynamics*.
 
 ---
 
-#### The model
+### The model
 
 The single-orbital Hubbard model in mixed momentum- real-space formulation is given by:
 
@@ -23,7 +21,7 @@ with half-bandwidth ![](https://latex.codecogs.com/svg.latex?%5Csmall%20D%3D4t).
 
 ---
 
-#### The calculation
+### The calculation
 
 The Parameters.in file for the DMFT iterations may have the following form (relative order of parameters within groups is not relevant):
 
@@ -83,7 +81,7 @@ mpirun -np 4 DMFT.py
 
 ---
 
-#### Checking for convergence
+### Checking for convergence
 
 The first thing to to is to check, if the calculation has converged. Therefore we look at the chemical potential (in this case it is fixed), the number of electrons in the system, and the self-energy.
 
@@ -148,7 +146,9 @@ gnuplot --persist plot_siw.gnu
 
 ![](https://image.ibb.co/eU61ao/bethe_1.png)
 
-#### Comment on autocorrelation
+---
+
+### Comment on autocorrelation
 
 Since a Markov Chain only changes a small part of a Monte Carlo configuration, the configurations generated are not independent. As a rule of thumb one can say, if all operators of the expansion have been replaced (added or removed) since the last measurement, then the new configuration can be regarded as uncorrelated with respect to the old one. 
 
@@ -178,7 +178,9 @@ dmft-010    1     5            nan           nan
 
 This gives an autocorrelation time of 13/0.21=62 Monte Carlo steps. The initial setting of the NCorr=30 parameter has the same order of magnitude and therefore is ok.
 
-#### Mott transition
+---
+
+### Mott transition
 
 When increasing the interaction parameter U, and setting the chemical potential to the half-filling condition ![](https://latex.codecogs.com/gif.latex?%5Cmu%3DU/2), we observe a Mott transition.
 
