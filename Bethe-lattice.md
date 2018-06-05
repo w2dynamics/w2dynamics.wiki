@@ -147,3 +147,33 @@ gnuplot --persist plot_siw.gnu
 ```
 
 ![](https://image.ibb.co/eU61ao/bethe_1.png)
+
+#### Comment on autocorrelation
+
+Since a Markov Chain only changes a small part of a Monte Carlo configuration, the configurations generated are not independent. As a rule of thumb one can say, if all operators of the expansion have been replaced (added or removed) since the last measurement, then the new configuration can be regarded as uncorrelated with respect to the old one. 
+
+We plot the histogram of the total number of impurity operators and find the average to be 13
+
+```
+# plot_siw.gnu
+set xrange [0:50]
+p \
+'< hgrep latest hist-glob 10 1' u 3:4 w lp pt 7 ps 0.5
+```
+
+![](https://image.ibb.co/jnZvco/bethe_2_hist.png)
+
+and the acceptance rate of insertion or removal steps.
+
+```bash
+hgrep latest accept-ins 10
+```
+```
+dmft-010    1     1       0.211034   6.64152e-05
+dmft-010    1     2            nan           nan
+dmft-010    1     3            nan           nan
+dmft-010    1     4            nan           nan
+dmft-010    1     5            nan           nan
+```
+
+This gives an autocorrelation time of 13/0.21=62 Monte Carlo steps. The initial setting of the NCorr=30 parameter has the same order of magnitude and therefore is ok.
