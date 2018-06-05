@@ -59,7 +59,7 @@ The Parameters.in file for the DMFT iterations may have the following form (rela
   Nmeas = 100000                  # no. of measurement steps
   NCorr = 30                      # auto-correlation estimate
   PercentageGlobalMove = 0.005    # share of global updates
-  Ntau = 500                      # no. of imaginary-time bins for the 1P GF
+  Ntau = 50                       # no. of imaginary-time bins for the 1P GF
   Nftau = 2002                    # no. of imaginary-time points for the hybridisation function
   Niw = 1000                      # no. of positive Matsubara frequencies for the 1P GF; note that Nftau > 2*Niw
   NLegMax = 30                    # no. of Legendre coefficient for the 1P GF
