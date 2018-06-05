@@ -177,3 +177,11 @@ dmft-010    1     5            nan           nan
 ```
 
 This gives an autocorrelation time of 13/0.21=62 Monte Carlo steps. The initial setting of the NCorr=30 parameter has the same order of magnitude and therefore is ok.
+
+#### Mott transition
+
+When increasing the interaction parameter U, and setting the chemical potential to the half-filling condition ![](https://latex.codecogs.com/gif.latex?%5Cmu%3DU/2), we observe a Mott transition.
+
+![](https://image.ibb.co/d4Rsq8/bethe_4_gtau.png)
+
+![](https://image.ibb.co/h2doV8/bethe_5_siw.png)
