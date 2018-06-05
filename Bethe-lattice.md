@@ -161,7 +161,7 @@ p \
 '< hgrep latest hist-glob 10 1' u 3:4 w lp pt 7 ps 0.5
 ```
 
-![](https://image.ibb.co/jnZvco/bethe_2_hist.png)
+![](https://image.ibb.co/mOA43T/bethe_3_hist.png)
 
 and the acceptance rate of insertion or removal steps.
 
