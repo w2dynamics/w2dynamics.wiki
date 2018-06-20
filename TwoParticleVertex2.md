@@ -84,6 +84,7 @@ Although *w2dynamics* is capable of converging the DMFT self-consistent loop and
   NCorr = 10                    # auto-correlation estimate
   Niw = 500                     # no. of Matsubara frequencies for the 1P GF
   Ntau = 500                    # no. of imaginary-time bins for the 1P GF
+  Eigenbasis = 1
   segment = 1                   # use segment code 
 ```
 In order to fully profit from the trivial parallelization of Monte Carlo, we execute *w2dynamics* on several cores/nodes:
