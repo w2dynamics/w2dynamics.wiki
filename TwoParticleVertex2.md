@@ -34,7 +34,7 @@ where ![](https://latex.codecogs.com/svg.latex?%5Csmall%20%5Calpha%2C%5Cbeta) ar
 
 Before setting-up the *w2dynamics* simulation, we generate the non-interacting part of the two-dimensional Hubbard model (i.e. a tight-binding model) on the square lattice. w2dynamics reads in the Hamiltonian in the *wannier90* format. The following is a sample script to generate the Hamiltonian, where ![](https://latex.codecogs.com/svg.latex?%5Csmall%20D%3D1):
 ```python
-import numpy
+import numpy as np
 kpoints = 100
 t=0.25
 
