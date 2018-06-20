@@ -6,18 +6,23 @@ In this tutorial the one-particle Green's function and the spectral function for
 
 The single-orbital Hubbard model in mixed momentum- real-space formulation is given by:
 
-![](https://latex.codecogs.com/svg.latex?%5Clarge%20%5Chat%7BH%7D_%7B%5Cmathrm%7Bhubbard%7D%7D%20%3D%20%5Csum_%7Bk%20%5Csigma%7D%5E%7B%5Cmathrm%7BBZ%7D%7D%20%5Cvarepsilon_%7B%5Cvec%7Bk%7D%7D%20%5Chat%7Bc%7D%5E%5Cdagger_%7B%5Cvec%7Bk%7D%20%5Csigma%7D%20%5Chat%7Bc%7D_%7B%5Cvec%7Bk%7D%20%5Csigma%7D%20&plus;%20%5Csum_%7Bi%7D%5EN%20U%20%5Chat%7Bn%7D_%7Bi%5Cuparrow%7D%20%5Chat%7Bn%7D_%7Bi%5Cdownarrow%7D)
+![](https://latex.codecogs.com/gif.latex?%5Clarge%20%5Chat%7BH%7D_%7B%5Cmathrm%7Bhubbard%7D%7D%20%3D%20%5Csum_%7Bk%20%5Csigma%7D%5E%7B%5Cmathrm%7BBZ%7D%7D%20%5Cvarepsilon_%7B%5Cvec%7Bk%7D%7D%20%5Chat%7Bc%7D%5E%5Cdagger_%7B%5Cvec%7Bk%7D%20%5Csigma%7D%20%5Chat%7Bc%7D_%7B%5Cvec%7Bk%7D%20%5Csigma%7D%20&plus;%20%5Csum_%7Bi%7D%5EN%20U%20%5Chat%7Bn%7D_%7Bi%5Cuparrow%7D%20%5Chat%7Bn%7D_%7Bi%5Cdownarrow%7D)
 <!--
 \hat{H}_{\mathrm{hubbard}} = \sum_{k \sigma}^{\mathrm{BZ}} \varepsilon_{\vec{k}} \hat{c}^\dagger_{\vec{k} \sigma} \hat{c}_{\vec{k} \sigma} + \sum_{i}^N U \hat{n}_{i\uparrow} \hat{n}_{i\downarrow}
 -->
 
-where ![](https://latex.codecogs.com/svg.latex?%5Csmall%20%5Chat%7Bc%7D%5E%7B%28%5Cdagger%29%7D_%7B%5Cvec%7Bk%7D%20%5Csigma%7D) is the annihilation (creation) operator for momentum ![](https://latex.codecogs.com/svg.latex?%5Csmall%20%5Cvec%7Bk%7D) and spin ![](https://latex.codecogs.com/svg.latex?%5Csmall%20%5Csigma%3D%7B%5Cuparrow%2C%5Cdownarrow%7D) and ![](https://latex.codecogs.com/svg.latex?%5Csmall%20%5Chat%7Bn%7D_%7Bi%5Csigma%7D%3D%5Chat%7Bc%7D%5E%7B%5Cdagger%7D_%7Bi%20%5Csigma%7D%20%5Chat%7Bc%7D_%7Bi%20%5Csigma%7D) is the density operator at site ![](https://latex.codecogs.com/svg.latex?%5Csmall%20i).  Further ![](https://latex.codecogs.com/svg.latex?%5Csmall%20U) is the Coulomb repulsion.
+where ![](https://latex.codecogs.com/gif.latex?%5Chat%7Bc%7D%5E%7B%28%5Cdagger%29%7D_%7B%5Cvec%7Bk%7D%20%5Csigma%7D) is the annihilation (creation) operator for momentum ![](https://latex.codecogs.com/gif.latex?%5Cvec%7Bk%7D) and spin ![](https://latex.codecogs.com/gif.latex?%5Csigma) and ![](https://latex.codecogs.com/gif.latex?%5Chat%7Bn%7D_%7Bk%2C%5Csigma%7D%3D%5Chat%7Bc%7D%5E%5Cdagger_%7B%5Cvec%7Bk%7D%20%5Csigma%7D%20%5Chat%7Bc%7D_%7B%5Cvec%7Bk%7D%20%5Csigma%7D) is the density operator at site ![](https://latex.codecogs.com/svg.latex?%5Csmall%20i).  Further ![](https://latex.codecogs.com/svg.latex?%5Csmall%20U) is the Coulomb repulsion.
 
-The dispersion relation for the Bethe-lattice in infinite dimensions with nearest-neighbor hopping ![](https://latex.codecogs.com/svg.latex?%5Csmall%20t) is given by:
+The dispersion relation for the Bethe-lattice in infinite dimensions is given by:
 
-![](https://latex.codecogs.com/gif.latex?%5Clarge%20%5Crho_%7B%5Cmathrm%7BBethe%7D%7D%28%5Cepsilon%29%20%3D%20%5Cfrac%7B1%7D%7B2%5Cpi%7D%5Csqrt%7B4-%5Cepsilon%5E2%7D)
+![](https://latex.codecogs.com/gif.latex?%5Clarge%20%5Crho_%7B%5Cmathrm%7BBethe%7D%7D%28%5Cepsilon%29%20%3D%20%5Cfrac%7B2%7D%7B%5Cpi%20D%7D%20%5Csqrt%7B1%20-%20%28%5Cepsilon/D%29%5E2%7D)
+<!--
+Einstellungen: gif, Latin Modern, 12 pt
+\rho_{\mathrm{Bethe}}(\epsilon) = \frac{2}{\pi D} \sqrt{1 - (\epsilon/D)^2}
+-->
 
-with half-bandwidth ![](https://latex.codecogs.com/svg.latex?%5Csmall%20D%3D4t).
+with half-bandwidth ![](https://latex.codecogs.com/gif.latex?D).
+
 
 ---
 
