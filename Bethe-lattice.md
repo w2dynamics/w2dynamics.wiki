@@ -11,7 +11,8 @@ The single-orbital Hubbard model in mixed momentum- real-space formulation is gi
 \hat{H}_{\mathrm{hubbard}} = \sum_{k \sigma}^{\mathrm{BZ}} \varepsilon_{\vec{k}} \hat{c}^\dagger_{\vec{k} \sigma} \hat{c}_{\vec{k} \sigma} + \sum_{i}^N U \hat{n}_{i\uparrow} \hat{n}_{i\downarrow}
 -->
 
-where ![](https://latex.codecogs.com/gif.latex?%5Chat%7Bc%7D%5E%7B%28%5Cdagger%29%7D_%7B%5Cvec%7Bk%7D%20%5Csigma%7D) is the annihilation (creation) operator for momentum ![](https://latex.codecogs.com/gif.latex?%5Cvec%7Bk%7D) and spin ![](https://latex.codecogs.com/gif.latex?%5Csigma) and ![](https://latex.codecogs.com/gif.latex?%5Chat%7Bn%7D_%7Bk%2C%5Csigma%7D%3D%5Chat%7Bc%7D%5E%5Cdagger_%7B%5Cvec%7Bk%7D%20%5Csigma%7D%20%5Chat%7Bc%7D_%7B%5Cvec%7Bk%7D%20%5Csigma%7D) is the density operator at site ![](https://latex.codecogs.com/svg.latex?%5Csmall%20i).  Further ![](https://latex.codecogs.com/svg.latex?%5Csmall%20U) is the Coulomb repulsion.
+where ![](https://latex.codecogs.com/gif.latex?%5Chat%7Bc%7D%5E%7B%28%5Cdagger%29%7D_%7B%5Cvec%7Bk%7D%20%5Csigma%7D) is the annihilation (creation) operator for momentum ![](https://latex.codecogs.com/gif.latex?%5Cvec%7Bk%7D) and spin ![](https://latex.codecogs.com/gif.latex?%5Csigma) and ![](https://latex.codecogs.com/gif.latex?%5Chat%7Bn%7D_%7Bi%2C%5Csigma%7D%3D%5Chat%7Bc%7D%5E%5Cdagger_%7Bi%20%5Csigma%7D%20%5Chat%7Bc%7D_%7Bi%20%5Csigma%7D) is the density operator at site ![](https://latex.codecogs.com/gif.latex?i).  Further ![](https://latex.codecogs.com/gif.latex?U) is the Coulomb repulsion.
+
 
 The dispersion relation for the Bethe-lattice in infinite dimensions is given by:
 
