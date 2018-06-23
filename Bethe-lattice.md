@@ -1,4 +1,4 @@
-In this tutorial the one-particle Green's function and the spectral function for the single-orbital Hubbard model is calculated using *w2dynamics*.
+In this tutorial demonstrates the basic usage of *w2dynamics*. We will calculate the one-particle Green's function, the self-energy and orbital occupations of the one-orbital Bethe lattice in infinite dimensions.
 
 ---
 
