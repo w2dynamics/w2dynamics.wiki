@@ -1,4 +1,4 @@
-In this tutorial we discuss how to use different interactions in *w2dynamics*. We will solve the tight-binding model of [cite philipp] for density-density and Kanamori interaction, and also calculate spectral functions.
+In this tutorial we discuss how to use different interactions in *w2dynamics*. We will solve the tight-binding model of Phys. Rev. B **82**, 235123 for density-density and Kanamori interaction, and also calculate spectral functions.
 
 ---
 
