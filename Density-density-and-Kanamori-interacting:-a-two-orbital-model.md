@@ -72,3 +72,41 @@ for pos,H in np.ndenumerate(Hk):
 
 f.close()
 ```
+
+```
+#asdf
+[General]
+DOS = ReadInSO
+HkFile = hk_sz.dat
+beta = 10
+NAt = 1
+#mu = 1.75
+totdens = 2.0
+magnetism = ferro
+EPSN = 0.001
+DMFTsteps = 3
+FileNamePrefix = dmft_sz
+fileold = dmft_sz-2018-07-01-Sun-15-09-45.hdf5
+readold = 10
+mixing = 0.75
+[Atoms]
+[[1]]
+Hamiltonian = Kanamori
+QuantumNumbers = Nt Szt Qzt
+Udd = 2.0
+Jdd = 0.5
+Vdd = 1.0
+Nd = 2
+[QMC]
+Nwarmups = 200000
+Nmeas = 1000000
+NCorr = 50
+Niw = 1000
+Ntau = 100
+NLegMax = 20
+NLegOrder = 20
+Eigenbasis=1
+offdiag = 0
+Percentage4OperatorMove=0.00
+TaudiffMax=1
+```
