@@ -1,4 +1,4 @@
-In this tutorial we discuss how to use different interactions in *w2dynamics*. We will solve the tight-binding model of Phys. Rev. B **82**, 235123 for density-density and Kanamori interaction, and also calculate spectral functions.
+In this tutorial we discuss how to use different interactions in *w2dynamics*. We will solve a tight-binding model of the two dimensional simple cubic lattice for density-density and Kanamori interaction.
 
 ---
 
@@ -43,73 +43,32 @@ H_{\mathrm{int}}^{\mathrm{Kanamori}} = U \sum_m \hat{n}_{m\uparrow} \hat{n}_{m\d
 As input we need the Hamiltonian in the *wannier90* format, i.e. on discrete points in the Brillouin zone.
 
 ```python
-### make_hk.py
+### create_hk.py
 import numpy as np
 
-### number of k-points in each dimension
 kpoints = 40
+t=0.25
 
-### generate k-grid
+### generate non-interacting 2d Hamiltonian
 kmesh = np.linspace(-1, 1, kpoints, endpoint=False)
-Hk = np.zeros(shape=(2,2,kpoints**2))
+Hk = -2*t*(np.cos(np.pi*kmesh)[None,:] + np.cos(np.pi*kmesh)[:,None])
 
-### implement formula (1) in PhysRevB.82.235123
-A=np.zeros(shape=(2,2))
-B=np.zeros(shape=(2,2))
-C=np.zeros(shape=(2,2))
-D=np.zeros(shape=(2,2))
+### write hamiltonian in the wannier90 format to file
+f=open('hk_sz.dat','w')
 
-A[0,0]=0.45
-A[1,1]=0.17
+### strenght of the magnetic field
+field=0.05
 
-B[0,1]=0.28
-B[1,0]=0.28
+### header: no. of k-points, no. of wannier functions(bands), no. of bands (ignored)
+### the basis of the matrix is:
+### orb 1 spin up, orb 2 spin up, orb 1 spin down, orb 2 spin down
+print >> f,  kpoints**2, 2, 2
+for pos,H in np.ndenumerate(Hk):
+    print >> f, kmesh[pos[0]], kmesh[pos[1]], 0
+    print >> f, H+field, 0, 0, 0, 0, 0, 0, 0
+    print >> f, 0, 0, H+field, 0, 0, 0, 0, 0
+    print >> f, 0, 0, 0, 0, H-field, 0, 0, 0
+    print >> f, 0, 0, 0, 0, 0, 0, H-field, 0
 
-C[0,0]=0.09
-C[1,1]=0.03
-
-D[1,1]=0.15
-
-cosk = np.cos(kmesh*np.pi)
-
-Hk = -2*(cosk[:,None,None,None] + cosk[None,:,None,None]) * A[None,None,:,:] \
-      +2*(cosk[:,None,None,None] - cosk[None,:,None,None]) * B[None,None,:,:] \
-      -4*(cosk[:,None,None,None] * cosk[None,:,None,None]) * C[None,None,:,:] \
-      + D[None,None,:,:]
-
-### in the paper, there is a global minus sign missing
-Hk=-Hk
-
-# write hamiltonian in the wannier90 format to file
-myfile=open('2d_philipp.hk','w')
-
-# header: no. of k-points, no. of wannier functions(bands), no. of bands (ignored)
-myfile.write(str(kpoints**2)+" 2 2 \n")
-for nkx in range(0,kpoints):
-   for nky in range(0,kpoints):
-      myfile.write(str(kmesh[nkx])+"  "+str(kmesh[nky])+"  0.0\n")
-
-      myfile.write('%010.8f' % Hk[nkx,nky,0,0])
-      myfile.write("  ")
-      myfile.write('%010.8f' % 0.0)
-      myfile.write("  ")
-
-      myfile.write('%010.8f' % Hk[nkx,nky,0,1])
-      myfile.write("  ")
-      myfile.write('%010.8f' % 0.0)
-      myfile.write("  ")
-      myfile.write("\n")
-
-      myfile.write('%010.8f' % Hk[nkx,nky,1,0])
-      myfile.write("  ")
-      myfile.write('%010.8f' % 0.0)
-      myfile.write("  ")
-
-      myfile.write('%010.8f' % Hk[nkx,nky,1,1])
-      myfile.write("  ")
-      myfile.write('%010.8f' % 0.0)
-      myfile.write("  ")
-      myfile.write("\n")
-
-myfile.close()
+f.close()
 ```
