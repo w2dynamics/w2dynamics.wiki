@@ -73,6 +73,8 @@ for pos,H in np.ndenumerate(Hk):
 f.close()
 ```
 
+### The parameters file
+
 ```ini
 #asdf
 [General]
@@ -105,6 +107,10 @@ f.close()
   Ntau = 100
   NLegMax = 20
   NLegOrder = 20
-  Eigenbasis=1
   TaudiffMax=1
 ```
+
+* the density of states is now put to ```ReadInSO```, since the Hamiltonian ist spin-dependent
+* magnetism is set to ```ferro```, where in contrast to ```para``` no averaging over spins is performed
+* this runs seems to end up in unphysical oscillating solutions [cite millis], there fore the mixing between old and new self-energy has to be increased from the standard value ```0.5``` to ```0.75```
+* a algorithm that only proposes local updates in imaginary time is used [cite shinaoka], and TaudiffMax gives the maximum imaginary time difference of operators inserted or removed
