@@ -137,3 +137,17 @@ Then use general build instructions, but instead of `cmake ..`, use the followin
             -DMPI_Fortran_COMPILER=/cm/shared/apps/intel/compilers_and_libraries_2016.1.150/linux/mpi/intel64/bin/mpiifort \
             -DNFFT_LIBRARIES=/opt/sw/x86_64/glibc-2.17/ivybridge-ep/nfft/3.3.2/intel/14/lib/libnfft3.so \
             -DPYTHON_LIBRARY=/opt/sw/x86_64/glibc-2.17/ivybridge-ep/python/2.7.11/intel/14/lib/libpython2.7.so ..
+# SuperMUC(LRZ München)
+You have to download and compile NFFT for yourself, the installer can't do this for you on the supermuc.
+Additionally:
+Modules:
+
+1) admin/1.0   2) tempdir/1.0   3) lrztools/1.0   4) intel/17.0   5) mkl/2017   6) poe/1.4   7) lrz/default   8) cmake/3.4   9) szip/2.1  10) hdf5/serial/1.8.15  11) python/2.7_anaconda_mpi  12) git/latest  13) fftw/serial/3.3
+
+Compilation of NFFT:
+./configure --prefix=$HOME  --with-fftw3-libdir="$FFTW_LIBDIR" --with-fftw3-includedir="/lrz/sys/libraries/fftw/3.3.3/include/"
+
+fix the LD_LIBRARY_PATH:
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/lib/
+
+
