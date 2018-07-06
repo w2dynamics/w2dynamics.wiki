@@ -62,7 +62,7 @@ field=0.05
 ### header: no. of k-points, no. of wannier functions(bands), no. of bands (ignored)
 ### the basis of the matrix is:
 ### orb 1 spin up, orb 2 spin up, orb 1 spin down, orb 2 spin down
-print >> f,  kpoints**2, 2, 2
+print >> f,  kpoints**2, 4, 4
 for pos,H in np.ndenumerate(Hk):
     print >> f, kmesh[pos[0]], kmesh[pos[1]], 0
     print >> f, H+field, 0, 0, 0, 0, 0, 0, 0
