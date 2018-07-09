@@ -121,3 +121,35 @@ p \
 ```
 
 ![](https://image.ibb.co/io60wo/magnz_gtau.png)
+
+The real part of the self-energy
+
+```bash
+#plot_re.gnu
+set xrange [-10:10]
+set xlabel "i{/Symbol w}_n"
+set ylabel "Re {/Symbol S}"
+p \
+'< hgrep latest siw -1 1 1 1' u 5:6 w lp pt 7 ps 0.5,\
+'< hgrep latest siw -1 1 1 2' u 5:6 w lp pt 7 ps 0.5,\
+'< hgrep latest siw -1 1 2 1' u 5:6 w lp pt 7 ps 0.5,\
+'< hgrep latest siw -1 1 2 2' u 5:6 w lp pt 7 ps 0.5
+```
+
+![](https://image.ibb.co/eq60wo/magnz_res.png)
+
+and the imaginary part:
+
+```bash
+#plot_im.gnu
+set xrange [-10:10]
+set xlabel "i{/Symbol w}_n"
+set ylabel "Im {/Symbol S}"
+p \
+'< hgrep latest siw -1 1 1 1' u 5:7 w lp pt 7 ps 0.5,\
+'< hgrep latest siw -1 1 1 2' u 5:7 w lp pt 7 ps 0.5,\
+'< hgrep latest siw -1 1 2 1' u 5:7 w lp pt 7 ps 0.5,\
+'< hgrep latest siw -1 1 2 2' u 5:7 w lp pt 7 ps 0.5
+```
+
+![](https://image.ibb.co/iMULwo/magnz_ims.png)
