@@ -153,3 +153,137 @@ p \
 ```
 
 ![](https://image.ibb.co/iMULwo/magnz_ims.png)
+
+### Rotation from z-direction to x-direction
+
+A general rotation of a spin around a axis n is given by [cite sakurai]
+
+![](https://latex.codecogs.com/gif.latex?%5Clarge%20R_%7B%5Cvec%7Bn%7D%7D%28%5Calpha%29%20%3D%20%5Cmathrm%7Bcos%7D%28%5Calpha/2%29-i%20%5Cvec%7B%5Csigma%7D%5C%2C%20%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%5C%5C%20%5Ccolor%7Bwhite%7D...............%20%5Ccolor%7Bblack%7D%20%3D%20%5Cbegin%7Bpmatrix%7D%20%5Cmathrm%7Bcos%7D%28%5Calpha/2%29%20-%20i%20n_z%5C%2C%20%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%26%20%28-in_z-in_y%29%5C%2C%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%5C%5C%20%28-in_x&plus;n_y%29%5C%2C%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%26%20%5Cmathrm%7Bcos%7D%28%5Calpha/2%29&plus;in_z%5C%2C%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%5Cend%7Bpmatrix%7D)
+
+<!--
+R_{\vec{n}}(\alpha) = \mathrm{cos}(\alpha/2)-i \vec{\sigma}\, \mathrm{sin}(\alpha/2) \\
+\color{white}............... \color{black} = \begin{pmatrix} 
+\mathrm{cos}(\alpha/2) - i n_z\, \mathrm{sin}(\alpha/2) &
+(-in_z-in_y)\,\mathrm{sin}(\alpha/2) \\ 
+(-in_x+n_y)\,\mathrm{sin}(\alpha/2) & 
+\mathrm{cos}(\alpha/2)+in_z\,\mathrm{sin}(\alpha/2)
+ \end{pmatrix}
+-->
+
+As we want to rotate 90° around the y-axis, our transform matrix is
+
+![](https://latex.codecogs.com/gif.latex?%5Clarge%20R_%7B%5Chat%7Bn_y%7D%7D%28%5Calpha%29%20%3D%20%5Cbegin%7Bpmatrix%7D%20%5Cmathrm%7Bcos%7D%28%5Calpha/2%29%20%26%20-%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%5C%5C%20%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%26%20%5Cmathrm%7Bcos%7D%28%5Calpha/2%29%20%5Cend%7Bpmatrix%7D%5C%5C%20%5Ccolor%7Bwhite%7D...............%5Ccolor%7Bblack%7D%3D%5Cbegin%7Bpmatrix%7D%201/%5Csqrt%7B2%7D%20%26%20-1/%5Csqrt%7B2%7D%20%5C%5C%201/%5Csqrt%7B2%7D%20%26%201/%5Csqrt%7B2%7D%20%5Cend%7Bpmatrix%7D)
+
+<!--
+R_{\hat{n_y}}(\alpha) = 
+\begin{pmatrix} 
+\mathrm{cos}(\alpha/2) &
+-\mathrm{sin}(\alpha/2) \\ 
+\mathrm{sin}(\alpha/2) & 
+\mathrm{cos}(\alpha/2)
+ \end{pmatrix}\\
+\color{white}...............\color{black}=\begin{pmatrix} 
+1/\sqrt{2} &
+-1/\sqrt{2} \\ 
+1/\sqrt{2} & 
+1/\sqrt{2}
+ \end{pmatrix}
+--> 
+
+This is what the following script is doing with the Hamiltonian.
+
+```python 
+# imports
+import h5py as hdf5
+import numpy as np
+import os
+import glob
+import sys
+### here we need to add the path to the w2dynamics main directory
+auxdir="/Users/andi/w2dynamics"
+sys.path.insert(0,auxdir)
+### in order to import the functions available in input.py
+import auxiliaries.input as io
+
+### load hamiltonian; spin_orbit=True, because the Hamiltonian
+### we read, is spin-dependent
+hkfile = file("hk_sz.dat")
+hk, kpoints = io.read_hamiltonian(hkfile,spin_orbit=True)
+
+print "hk.shape", hk.shape
+print "kpoints.shape", kpoints.shape
+
+### get number of k-points
+Nk=kpoints.shape[0]
+print "Nk", Nk
+
+### number of d-orbitals
+Nd=hk.shape[1]
+print "Nd", Nd
+
+### number of flavours
+nflav=2*Nd
+
+### reshape Hamiltonian to matrix form
+hk=hk.reshape(Nk,nflav,nflav)
+
+print "hk.shape", hk.shape
+
+### the rotation matrix
+A=np.zeros(shape=(nflav,nflav),dtype=complex)
+
+### rotation around y-axis
+A[0,0]=1.0/np.sqrt(2.0)
+A[0,1]=-1.0/np.sqrt(2.0)
+A[1,0]=1.0/np.sqrt(2.0)
+A[1,1]=1.0/np.sqrt(2.0)
+
+A[2,2]=1.0/np.sqrt(2.0)
+A[2,3]=-1.0/np.sqrt(2.0)
+A[3,2]=1.0/np.sqrt(2.0)
+A[3,3]=1.0/np.sqrt(2.0)
+
+print "A"
+print A
+
+### the new Hamiltonian
+hk_rot=np.zeros_like(hk,dtype=complex)
+
+### rotate it
+for nk in range(0,Nk):
+   hk_rot[nk,:,:] = np.dot(np.conjugate(np.transpose(A)),np.dot(hk[nk,:,:],A))
+
+### a function to write a Hamiltonian to wannier90 format
+def print_hamiltonian(ham,kpoints,filename):
+
+   myfile = open(filename,'w')
+   ### number of k-points
+   Nk = ham.shape[0]
+   ### number of flavours
+   dim = ham.shape[1]
+   ### write first line: number of k-points, number wannier orbitals, number of bands
+   myfile.write(str(Nk)+" "+str(dim)+" "+str(dim)+"\n")
+
+   for k in range(0,Nk):
+      ### write k-point
+      myfile.write(str(kpoints[k,0])+"  "+str(kpoints[k,1])+"  "+str(kpoints[k,2])+" \n")
+
+      for i in range(0,dim):
+         for j in range(0,dim):
+            myfile.write('%+010.8f' % np.real(ham[k,i,j]))
+            myfile.write("  ")
+            myfile.write('%+10.8f' % np.imag(ham[k,i,j]))
+            myfile.write("  ")
+         myfile.write("\n")
+
+
+### this is to transform from w2dyn-convention to wannier90 convention
+### in the first, spin indices run fastest, in the latter orbitals indices
+### run fastest
+hk_rot=hk_rot.reshape(Nk,nflav/2,2,nflav/2,2)
+hk_rot=hk_rot.transpose(0,2,1,4,3)
+hk_rot=hk_rot.reshape(Nk,nflav,nflav)
+
+### write the Hamiltonian to file
+print_hamiltonian(hk_rot,kpoints,"hk_sx.dat")
+```
