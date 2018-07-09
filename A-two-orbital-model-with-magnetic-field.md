@@ -61,3 +61,45 @@ for pos,H in np.ndenumerate(Hk):
 
 f.close()
 ```
+
+### The parameter-file
+
+```ini
+#Parmeters.in
+[General]
+DOS = ReadInSO
+HkFile = hk_sz.dat
+beta = 10
+NAt = 1
+mu = 1.75
+magnetism = ferro
+EPSN = 0.000
+DMFTsteps = 20
+FileNamePrefix = dmft_sz
+fileold = asdf
+readold = 0
+mixing = 0.75
+[Atoms]
+[[1]]
+Hamiltonian = Kanamori
+QuantumNumbers = Nt Szt Qzt
+Udd = 2.0
+Jdd = 0.5
+Vdd = 1.0
+Nd = 2
+[QMC]
+Nwarmups = 200000
+Nmeas = 100000
+NCorr = 50
+Niw = 1000
+Ntau = 100
+NLegMax = 20
+NLegOrder = 20
+Eigenbasis=1
+offdiag = 0
+TaudiffMax=1
+```
+
+In the [[General]] section, instead of "ReadIn" (this means spin-independent H(k)), the DOS is now set to "ReadInSO", which is a spin-dependent H(k) --> evtl skizze von hk. We set magnetism = ferro, in order not to average over spin degrees of freedom, but allow for magnetic ordering. The mixing of the old self-energy into the new one is increased from standard value of 0.5 to 0.75, since polarized calculations tend to fall into unphysical oscillating solutions [cite millis]. More mixing of the old self-energy into the new one prevents this.
+
+In the [[QMC]] section we can leave offdiag = 0, since this run is still diagonal in spin.
