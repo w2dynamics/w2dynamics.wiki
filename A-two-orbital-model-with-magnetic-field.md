@@ -323,10 +323,18 @@ Niw = 1000
 Ntau = 100
 NLegMax = 20
 NLegOrder = 20
-Eigenbasis=1
+Eigenbasis = 1
 offdiag = 1
-Percentage4OperatorMove=0.005
-TaudiffMax=1
+Percentage4OperatorMove = 0.005
+TaudiffMax = 1
 ```
 
-The changes 
+The changes, compared to the Parameters.in above, are:
+
+[[General]] section
+* of course we need the new Hamiltonian hk_sx.dat
+* The conserved quantities of Kanamori interaction, QuantumNumbers = Nt Szt Qzt, have to be modified. In the H(k) there is now a hopping of a single electron, which also flips its spin; therefore Szt and Qzt are no longer conserved. We need to remove them, an can instead active the automatic minimization of the block-structure of the impurity Hamiltonian, namely set the QuantumNumber "All".
+
+[[QMC]] section
+* since from the hopping terms also offdiagonal hybridisation terms appear, we have to set offdiag=1
+* for ergodicity, Percentage4OperatorMove = 0.005 has to be enabled (for default they are disabled), which makes now insertions and removals of 4 operators at once [cite triqs]
