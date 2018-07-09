@@ -104,11 +104,20 @@ In the [[General]] section, instead of "ReadIn" (this means spin-independent H(k
 
 In the [[QMC]] section we can leave offdiag = 0, since this run is still diagonal in spin.
 
+We performed 20 iterations with Nmeas = 100000 on 2 cores, and following 3 iterations with higher statistics with Nmeas = 1000000 to produce the following results.
+
 ### Results
 
 We obtain a polarized solution:
 
 ```bash
+set xlabel "{/Symbol t}"
+set ylabel "G({/Symbol t})"
+p \
+'< hgrep latest gtau -1 1 1 1' u 5:6 w lp pt 7 ps 0.5,\
+'< hgrep latest gtau -1 1 1 2' u 5:6 w lp pt 7 ps 0.5,\
+'< hgrep latest gtau -1 1 2 1' u 5:6 w lp pt 7 ps 0.5,\
+'< hgrep latest gtau -1 1 2 2' u 5:6 w lp pt 7 ps 0.5
 ```
 
 ![](https://image.ibb.co/io60wo/magnz_gtau.png)
