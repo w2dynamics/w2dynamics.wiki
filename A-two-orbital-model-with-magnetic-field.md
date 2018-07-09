@@ -108,4 +108,7 @@ In the [[QMC]] section we can leave offdiag = 0, since this run is still diagona
 
 We obtain a polarized solution:
 
-![](https://image.ibb.co/dLECbo/magnf_gtauz.png)
+```bash
+```
+
+![](https://image.ibb.co/io60wo/magnz_gtau.png)
