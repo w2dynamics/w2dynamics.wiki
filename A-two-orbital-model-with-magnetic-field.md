@@ -1,4 +1,4 @@
-Here we will calculate the one-particle Green's function and the self-energy of a two orbital model with magnetic field in z-direction. Then the same field is applied along x-direction. A rotation of the former of 90 degrees  around the y-axis reproduces the result of field in x-direction.
+Here we will calculate the one-particle Green's function and the self-energy of a two orbital Hubbard model with cubic dispersion and apply magnetic field in z-direction. Then the same field is applied along x-direction. A rotation of the former of 90 degrees  around the y-axis reproduces the result of field in x-direction.
 
 ---
 
@@ -25,3 +25,39 @@ H_{\mathrm{int}}^{\mathrm{Kanamori}} = U \sum_m \hat{n}_{m\uparrow} \hat{n}_{m\d
 \color{white}.................... \color{black}+ J \sum_{m\ne m'} d_{m\uparrow}^\dagger  d_{m'\downarrow}^\dagger d_{m\downarrow} d_{m'\uparrow}
 + J \sum_{m\ne m'} d_{m\uparrow}^\dagger  d_{m\downarrow}^\dagger d_{m'\downarrow} d_{m'\uparrow}
 -->
+
+### Generating the Hamiltonian
+
+As input we need the Hamiltonian in the *wannier90* format, i.e. on discrete points in the Brillouin zone.
+We set the dispersion to that of the 2D square lattice and apply a magnetic field of 0.05 along z-direction.
+
+```python 
+### create_hk.py
+import numpy as np
+
+kpoints = 40
+t=0.25
+
+### generate non-interacting 2d Hamiltonian
+kmesh = np.linspace(-1, 1, kpoints, endpoint=False)
+Hk = -2*t*(np.cos(np.pi*kmesh)[None,:] + np.cos(np.pi*kmesh)[:,None])
+
+### write hamiltonian in the wannier90 format to file
+f=open('hk_sz.dat','w')
+
+### strenght of the magnetic field
+field=0.05
+
+### header: no. of k-points, no. of wannier functions(bands), no. of bands (ignored)
+### the basis of the matrix is:
+### orb 1 spin up, orb 2 spin up, orb 1 spin down, orb 2 spin down
+print >> f,  kpoints**2, 4, 4
+for pos,H in np.ndenumerate(Hk):
+    print >> f, kmesh[pos[0]], kmesh[pos[1]], 0
+    print >> f, H+field, 0, 0, 0, 0, 0, 0, 0
+    print >> f, 0, 0, H+field, 0, 0, 0, 0, 0
+    print >> f, 0, 0, 0, 0, H-field, 0, 0, 0
+    print >> f, 0, 0, 0, 0, 0, 0, H-field, 0
+
+f.close()
+```
