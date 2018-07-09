@@ -103,3 +103,9 @@ TaudiffMax=1
 In the [[General]] section, instead of "ReadIn" (this means spin-independent H(k)), the DOS is now set to "ReadInSO", which is a spin-dependent H(k) --> evtl skizze von hk. We set magnetism = ferro, in order not to average over spin degrees of freedom, but allow for magnetic ordering. The mixing of the old self-energy into the new one is increased from standard value of 0.5 to 0.75, since polarized calculations tend to fall into unphysical oscillating solutions [cite millis]. More mixing of the old self-energy into the new one prevents this.
 
 In the [[QMC]] section we can leave offdiag = 0, since this run is still diagonal in spin.
+
+### Results
+
+We obtain a polarized solution:
+
+![](https://image.ibb.co/dLECbo/magnf_gtauz.png)
