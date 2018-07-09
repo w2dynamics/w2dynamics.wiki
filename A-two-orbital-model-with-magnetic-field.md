@@ -377,3 +377,84 @@ and of course also offdiagonal self-energies:
 ![](https://image.ibb.co/nCmjP8/magnx_res.png)
 
 ![](https://image.ibb.co/cNwOHT/magnx_ims.png)
+
+### Rotate Greens function from z-basis into x-basis
+
+In order to compare the two results, which have to be physically the same, we rotate the results with field in z-direction also 90° around the y-axis:
+
+```python 
+### rotate_gtau.py
+### imports
+import h5py as hdf5
+import numpy as np
+import os
+import glob
+import sys
+
+### open hdf5 file and load stuff
+f=hdf5.File("dmft_sz-2018-07-09-Mon-14-55-24.hdf5","r")
+gtau = f["dmft-003/ineq-001/gtau/value"].value
+tau = f[".axes/taubin"].value
+print "gtau.shape", gtau.shape
+
+### number of tau-points
+ngtau=gtau.shape[-1]
+print "ngtau", ngtau
+
+### number of d-orbitals
+Nd=gtau.shape[1]
+### number of flavours
+nflav=2*Nd
+
+### brute force, make (nflav1,nflav2) matrix
+### out of a (band,spin) matrix
+gtau_full=np.zeros(shape=(nflav,nflav,ngtau))
+gtau_full[0,0,:]=gtau[0,0,:]
+gtau_full[1,1,:]=gtau[0,1,:]
+gtau_full[2,2,:]=gtau[1,0,:]
+gtau_full[3,3,:]=gtau[1,1,:]
+
+gtau=gtau_full
+
+A=np.zeros(shape=(nflav,nflav),dtype=complex)
+
+### rotation around x-axis
+A[0,0]=1.0/np.sqrt(2.0)
+A[0,1]=-1.0/np.sqrt(2.0)
+A[1,0]=1.0/np.sqrt(2.0)
+A[1,1]=1.0/np.sqrt(2.0)
+
+A[2,2]=1.0/np.sqrt(2.0)
+A[2,3]=-1.0/np.sqrt(2.0)
+A[3,2]=1.0/np.sqrt(2.0)
+A[3,3]=1.0/np.sqrt(2.0)
+
+print "A"
+print A
+
+### the new Gtaus
+gtau_rot=np.zeros_like(gtau,dtype=complex)
+
+for n in range(0,ngtau):
+   gtau_rot[:,:,n] = np.dot(np.conjugate(np.transpose(A)),np.dot(gtau[:,:,n],A))
+
+### back to w2dyn convention
+gtau_rot=gtau_rot.reshape(nflav/2,2,nflav/2,2,ngtau)
+
+### write out the stuff
+for b1 in range(0,nflav/2):
+   for s1 in range (0,2):
+      for b2 in range(0,nflav/2):
+         for s2 in range (0,2):
+            filename="gtau_rot_"+str(b1+1)+str(s1+1)+str(b2+1)+str(s2+1)+".dat"
+            data=np.column_stack((tau,np.real(gtau_rot[b1,s1,b2,s2,:]),np.imag(gtau_rot[b1,s1,b2,s2,:])))
+            np.savetxt(filename,data)
+```
+
+and find them to be compatible with each other:
+
+![](https://image.ibb.co/b2PDj8/magnx_rotated_gtau.png)
+
+![](https://image.ibb.co/gkSYj8/magnx_resiw.png)
+
+![](https://image.ibb.co/ngdjro/magnx_imsiw.png)
