@@ -287,3 +287,46 @@ hk_rot=hk_rot.reshape(Nk,nflav,nflav)
 ### write the Hamiltonian to file
 print_hamiltonian(hk_rot,kpoints,"hk_sx.dat")
 ```
+
+### Running the calculation with field in x-direction
+
+We run the calculation with the following Parameter file:
+
+```init
+### Parameters.in
+[General]
+DOS = ReadInSO
+HkFile = hk_sx.dat
+beta = 10
+NAt = 1
+mu = 1.75
+magnetism = ferro
+EPSN = 0.000
+DMFTsteps = 15
+FileNamePrefix = dmft_sx
+fileold = asdf
+readold = 0
+mixing = 0.75
+[Atoms]
+[[1]]
+Hamiltonian = Kanamori
+QuantumNumbers = Nt All
+Udd = 2.0
+Jdd = 0.5
+Vdd = 1.0
+Nd = 2
+[QMC]
+Nwarmups = 100000
+Nmeas = 100000
+NCorr = 50
+Niw = 1000
+Ntau = 100
+NLegMax = 20
+NLegOrder = 20
+Eigenbasis=1
+offdiag = 1
+Percentage4OperatorMove=0.005
+TaudiffMax=1
+```
+
+The changes 
