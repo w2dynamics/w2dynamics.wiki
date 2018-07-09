@@ -329,6 +329,8 @@ Percentage4OperatorMove = 0.005
 TaudiffMax = 1
 ```
 
+We run the code with this statistics on 2 cores for pre-convergence, and after that several iterations with 10-times the statistics for good results.
+
 The changes, compared to the Parameters.in above, are:
 
 [[General]] section
@@ -338,3 +340,40 @@ The changes, compared to the Parameters.in above, are:
 [[QMC]] section
 * since from the hopping terms also offdiagonal hybridisation terms appear, we have to set offdiag=1
 * for ergodicity, Percentage4OperatorMove = 0.005 has to be enabled (for default they are disabled), which makes now insertions and removals of 4 operators at once [cite triqs]
+
+### The results
+
+We plot the Greens function
+
+```bash
+### plot_gtau-full.gnu
+set xlabel "{/Symbol t}"
+set ylabel "G({/Symbol t})"
+p \
+'< hgrep latest gtau-full -2 1 1 1 1 1' u 7:8 w lp pt 7 ps 0.5,\
+'< hgrep latest gtau-full -2 1 1 1 1 2' u 7:8 w lp pt 7 ps 0.5,\
+'< hgrep latest gtau-full -2 1 1 2 1 1' u 7:8 w lp pt 7 ps 0.5,\
+'< hgrep latest gtau-full -2 1 1 2 1 2' u 7:8 w lp pt 7 ps 0.5
+```
+
+![](https://image.ibb.co/kyryHT/magnx_gtau.png)
+
+Compared to above, the the Greens function is now a matrix, and depends on two orbital- and spin-indices. The field in x-direction breaks no longer spin-degeneracy in z-direction, but encodes the polarisation in x-direction in offdiagonal elements in the Greens function, the hybridistation function 
+
+```bash
+set xlabel "{/Symbol t}"
+set ylabel "F({/Symbol t})"
+p \
+'< hgrep latest ftau-full -2 1 1 1 1 1' u 7:8 w lp pt 7 ps 0.5,\
+'< hgrep latest ftau-full -2 1 1 1 1 2' u 7:8 w lp pt 7 ps 0.5,\
+'< hgrep latest ftau-full -2 1 1 2 1 1' u 7:8 w lp pt 7 ps 0.5,\
+'< hgrep latest ftau-full -2 1 1 2 1 2' u 7:8 w lp pt 7 ps 0.5
+```
+
+![](https://image.ibb.co/nedCcT/magnx_ftau.png)
+
+and of course also offdiagonal self-energies:
+
+![](https://image.ibb.co/nCmjP8/magnx_res.png)
+
+![](https://image.ibb.co/cNwOHT/magnx_ims.png)
