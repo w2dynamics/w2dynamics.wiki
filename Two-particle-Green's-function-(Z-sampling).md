@@ -1,5 +1,3 @@
-# Two-particle Green's function
-
 In this tutorial the two-particle Green's function for the single-orbital Hubbard model is calculated using *w2dynamics*.
 
 ---
