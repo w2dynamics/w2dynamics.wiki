@@ -19,7 +19,7 @@ H_{\mathrm{int}}^{\mathrm{Kanamori}} = U \sum_m \hat{n}_{m\uparrow} \hat{n}_{m\d
 + J \sum_{m\ne m'} d_{m\uparrow}^\dagger  d_{m\downarrow}^\dagger d_{m'\downarrow} d_{m'\uparrow}
 -->
 
-### Generating the Hamiltonian
+### Generating the non-interacting Hamiltonian
 
 As input we need the Hamiltonian in the *wannier90* format, i.e. on discrete points in the Brillouin zone.
 
