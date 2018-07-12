@@ -1,5 +1,4 @@
-In this tutorial we discuss how to use different interactions in *w2dynamics*. We will solve a tight-binding model of the two dimensional simple cubic lattice for density-density and Kanamori interaction.
-
+In this tutorial the two-particle Green's function for the three-orbital Hubbard model is calculated using *w2dynamics* and worm sampling.
 ---
 
 ### The model
