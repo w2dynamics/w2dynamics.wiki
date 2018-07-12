@@ -46,6 +46,16 @@ for pos,H in np.ndenumerate(Hk):
 f.close()
 ```
 
+### Component sampling
+
+Before defining the parameters file it makes sense to review the theory of worm sampling somewhat.
+
+Worm sampling allows for sampling individual flavor-components of the two-particle Green's function in a very simple fashion.
+
+While in traditional worm sampling, different components of the two-particle Green's function (red and blue squared operators in left figure) are sampled during a single Monte Carlo run, in component sampling the Monte Carlo runs are divided into parts (right figure). This gives us the freedom to choose which components we are actually interested in. In case one is interested in certain flavor-components only or one is capable of exploiting certain symmetries this approach is more convenient. 
+
+![component_sampling](https://image.ibb.co/n4pYNT/component_sampling.png)
+
 ### The parameters file
 
 In the following we assume a single-shot calculation of the multi-orbital two-particle Green's function for simplicity. More often than not it makes sense to converge a DMFT calculation beforehand and then following the procedure for calculating the two-particle Green's function demonstrated here.
