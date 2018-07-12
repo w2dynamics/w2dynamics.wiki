@@ -73,26 +73,26 @@ In the following we assume a single-shot calculation of the multi-orbital two-pa
   Nd = 3
 
 [QMC]
-Eigenbasis            = 1
-Nwarmups              = 3e7
-Nmeas                 = 2e6
-NCorr                 = 50
-Ntau                  = 1000
-Niw                   = 2000
+  Eigenbasis            = 1
+  Nwarmups              = 3e7
+  Nmeas                 = 2e6
+  NCorr                 = 50
+  Ntau                  = 1000
+  Niw                   = 2000
 
-PercentageWormInsert  = 0.3                # worm insertion proposal
-PercentageWormReplace = 0.1                # worm replacement proposal
+  PercentageWormInsert  = 0.3                # worm insertion proposal
+  PercentageWormReplace = 0.1                # worm replacement proposal
 
-WormEta               = 1                  # initial balancing factor
-WormSearchEta         = 1                  # activate automatic balancing
-Nwarmups2Plus         = 3e5                # warmup steps for balancing
+  WormEta               = 1                  # initial balancing factor
+  WormSearchEta         = 1                  # activate automatic balancing
+  Nwarmups2Plus         = 3e5                # warmup steps for balancing
 
-WormMeasG4iw          = 1                  # enable two-particle measurement
-FourPnt               = 8                  # enable two-particle measurement
-WormPHConvention      = 1                  # set PH convention
+  WormMeasG4iw          = 1                  # enable two-particle measurement
+  FourPnt               = 8                  # enable two-particle measurement
+  WormPHConvention      = 1                  # set PH convention
 
-N4iwf                 = 60                 # ferimionic frequencies 2*N4iwf
-N4iwb                 = 60                 # bosonic frequencies 2*N4iwb+1
+  N4iwf                 = 60                 # ferimionic frequencies 2*N4iwf
+  N4iwb                 = 60                 # bosonic frequencies 2*N4iwb+1
 
-WormComponents        = 1 #, 8, 15, 22, 29, 36, 43, 57, 71, 75, 82, 85, 92, 117, 127, 149, 156, 169, 176, 191, 211, 218, 232, 246, 253, 260, 267, 274, 281, 288, 292, 302, 327, 334, 337, 344, 366, 386, 401, 408, 421, 428, 435, 442, 445, 452, 477, 487, 505, 512, 519, 526, 533, 540, 547, 561, 575, 593, 600, 603, 610, 635, 645, 652, 662, 687, 694, 697, 704, 722, 736, 750, 757, 764, 771, 778, 785, 792, 810, 820, 845, 852, 855, 862, 869, 876, 889, 896, 911, 931, 953, 960, 963, 970, 995, 1005, 1009, 1016, 1023, 1030, 1037, 1044, 1051, 1065, 1079, 1086, 1106, 1121, 1128, 1141, 1148, 1170, 1180, 1205, 1212, 1215, 1222, 1226, 1240, 1254, 1261, 1268, 1275, 1282, 1289, 1296 # non-vanishing components in three-orbital model with Kanamori
+  WormComponents        = 1 #, 8, 15, 22, 29, 36, 43, 57, 71, 75, 82, 85, 92, 117, 127, 149, 156, 169, 176, 191, 211, 218, 232, 246, 253, 260, 267, 274, 281, 288, 292, 302, 327, 334, 337, 344, 366, 386, 401, 408, 421, 428, 435, 442, 445, 452, 477, 487, 505, 512, 519, 526, 533, 540, 547, 561, 575, 593, 600, 603, 610, 635, 645, 652, 662, 687, 694, 697, 704, 722, 736, 750, 757, 764, 771, 778, 785, 792, 810, 820, 845, 852, 855, 862, 869, 876, 889, 896, 911, 931, 953, 960, 963, 970, 995, 1005, 1009, 1016, 1023, 1030, 1037, 1044, 1051, 1065, 1079, 1086, 1106, 1121, 1128, 1141, 1148, 1170, 1180, 1205, 1212, 1215, 1222, 1226, 1240, 1254, 1261, 1268, 1275, 1282, 1289, 1296 # non-vanishing components in three-orbital model with Kanamori
 ```
