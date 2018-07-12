@@ -3,28 +3,8 @@ In this tutorial the two-particle Green's function for the three-orbital Hubbard
 ---
 
 ### The model
-The multi-orbital Hubbard model in mixed momentum- real-space formulation is given by:
 
-![](https://latex.codecogs.com/gif.latex?%5Clarge%20%5Chat%7BH%7D_%7B%5Cmathrm%7BHubbard%7D%7D%20%3D%20%5Csum_%7B%5Cvec%7Bk%7D%2C%20m%5Csigma%7D%5E%7B%5Cmathrm%7BBZ%7D%7D%20%5Cvarepsilon_%7Bm%5Csigma%7D%28%5Cvec%7Bk%7D%29%20%5Chat%7Bc%7D%5E%5Cdagger_%7B%5Cvec%7Bk%7D%2C%20m%5Csigma%7D%20%5Chat%7Bc%7D_%7B%5Cvec%7Bk%7D%2Cm%5Csigma%7D%20&plus;%20H_%7B%5Cmathrm%7Bint%7D%7D)
-<!--
-\hat{H}_{\mathrm{Hubbard}} = \sum_{\vec{k}, m\sigma}^{\mathrm{BZ}} \varepsilon_{m\sigma}(\vec{k}) \hat{c}^\dagger_{\vec{k}, m\sigma} \hat{c}_{\vec{k},m\sigma} + H_{\mathrm{int}}
--->
-
-with ![](https://latex.codecogs.com/gif.latex?%5Clambda) as combined orbital and spin index.
-
-With the density-density approximation, the interaction Hamiltonian looks like
-
-![](https://latex.codecogs.com/gif.latex?%5Clarge%20H_%7B%5Cmathrm%7Bint%7D%7D%5E%7B%5Cmathrm%7Bdensity-density%7D%7D%20%3D%20U%20%5Csum_m%20%5Chat%7Bn%7D_%7Bm%5Cuparrow%7D%20%5Chat%7Bn%7D_%7Bm%5Cdownarrow%7D%20&plus;%20V%20%5Csum_%7Bm%5Cne%20m%27%7D%20%5Chat%7Bn%7D_%7Bm%5Cuparrow%7D%20%5Chat%7Bn%7D_%7Bm%27%5Cdownarrow%7D%20&plus;%20%5Cleft%28V-J%5Cright%29%20%5Csum_%7Bm%3Cm%27%2C%5Csigma%7D%20%5Chat%7Bn%7D_%7Bm%5Csigma%7D%20%5Chat%7Bn%7D_%7Bm%27%5Csigma%7D)
-
-The first term describes the interaction within one orbital, the second term the interaction of two electrons that occupy two different orbitals and opposite spin, the third term describes the inter-orbital interaction with parallel spin (Hund's rule). 
-
-<!--
-H_{\mathrm{int}}^{\mathrm{density-density}} = U \sum_m \hat{n}_{m\uparrow} \hat{n}_{m\downarrow}
-+ V \sum_{m\ne m'} \hat{n}_{m\uparrow} \hat{n}_{m'\downarrow}
-+ \left(V-J\right) \sum_{m<m',\sigma} \hat{n}_{m\sigma} \hat{n}_{m'\sigma}
--->
-
-whereas for Kanamori interaction
+Similar to one of the previous [tutorials](https://github.com/w2dynamics/w2dynamics/wiki/Density-density-and-Kanamori-interacting:-a-two-orbital-model), we start with a Hubbard Hamiltonian with Kanamori interaction
 
 ![](https://latex.codecogs.com/gif.latex?%5Clarge%20H_%7B%5Cmathrm%7Bint%7D%7D%5E%7B%5Cmathrm%7BKanamori%7D%7D%20%3D%20U%20%5Csum_m%20%5Chat%7Bn%7D_%7Bm%5Cuparrow%7D%20%5Chat%7Bn%7D_%7Bm%5Cdownarrow%7D%20&plus;%20V%20%5Csum_%7Bm%5Cne%20m%27%7D%20%5Chat%7Bn%7D_%7Bm%5Cuparrow%7D%20%5Chat%7Bn%7D_%7Bm%27%5Cdownarrow%7D%20&plus;%20%5Cleft%28V-J%5Cright%29%20%5Csum_%7Bm%3Cm%27%2C%5Csigma%7D%20%5Chat%7Bn%7D_%7Bm%5Csigma%7D%20%5Chat%7Bn%7D_%7Bm%27%5Csigma%7D%20%5C%5C%20%5Ccolor%7Bwhite%7D....................%20%5Ccolor%7Bblack%7D&plus;%20J%20%5Csum_%7Bm%5Cne%20m%27%7D%20d_%7Bm%5Cuparrow%7D%5E%5Cdagger%20d_%7Bm%27%5Cdownarrow%7D%5E%5Cdagger%20d_%7Bm%5Cdownarrow%7D%20d_%7Bm%27%5Cuparrow%7D%20&plus;%20J%20%5Csum_%7Bm%5Cne%20m%27%7D%20d_%7Bm%5Cuparrow%7D%5E%5Cdagger%20d_%7Bm%5Cdownarrow%7D%5E%5Cdagger%20d_%7Bm%27%5Cdownarrow%7D%20d_%7Bm%27%5Cuparrow%7D)
 
@@ -54,7 +34,7 @@ kmesh = np.linspace(-1, 1, kpoints, endpoint=False)
 Hk = -2*t*(np.cos(np.pi*kmesh)[None,:] + np.cos(np.pi*kmesh)[:,None])
 
 ### write hamiltonian in the wannier90 format to file
-f=open('hk_sz.dat','w')
+f=open('hk_3orb','w')
 
 ### strenght of the magnetic field
 field=0.05
@@ -65,29 +45,27 @@ field=0.05
 print >> f,  kpoints**2, 4, 4
 for pos,H in np.ndenumerate(Hk):
     print >> f, kmesh[pos[0]], kmesh[pos[1]], 0
-    print >> f, H+field, 0, 0, 0, 0, 0, 0, 0
-    print >> f, 0, 0, H+field, 0, 0, 0, 0, 0
-    print >> f, 0, 0, 0, 0, H-field, 0, 0, 0
-    print >> f, 0, 0, 0, 0, 0, 0, H-field, 0
-
+    print >> f, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    print >> f, 0, 0, H, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    print >> f, 0, 0, 0, 0, H, 0, 0, 0, 0, 0, 0, 0
+    print >> f, 0, 0, 0, 0, 0, 0, H, 0, 0, 0, 0, 0
+    print >> f, 0, 0, 0, 0, 0, 0, 0, 0, H, 0, 0, 0
+    print >> f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, 0
 f.close()
 ```
 
 ### The parameters file
 
 ```ini
-#asdf
 [General]
   DOS = ReadInSO
-  HkFile = hk_sz.dat
+  HkFile = hk_3orb.dat
   beta = 10
   NAt = 1
-  #mu = 1.75
-  totdens = 2.0
-  magnetism = ferro
-  EPSN = 0.001
+  mu = 1.75
+  magnetism = para
   DMFTsteps = 3
-  FileNamePrefix = dmft_sz
+  FileNamePrefix = 2p
   fileold = dmft_sz-2018-07-01-Sun-15-09-45.hdf5
   readold = 10
   mixing = 0.75
@@ -105,12 +83,4 @@ f.close()
   NCorr = 50
   Niw = 1000
   Ntau = 100
-  NLegMax = 20
-  NLegOrder = 20
-  TaudiffMax=1
 ```
-
-* the density of states is now put to ```ReadInSO```, since the Hamiltonian ist spin-dependent
-* magnetism is set to ```ferro```, where in contrast to ```para``` no averaging over spins is performed
-* this runs seems to end up in unphysical oscillating solutions [cite millis], there fore the mixing between old and new self-energy has to be increased from the standard value ```0.5``` to ```0.75```
-* a algorithm that only proposes local updates in imaginary time is used [cite shinaoka], and TaudiffMax gives the maximum imaginary time difference of operators inserted or removed
