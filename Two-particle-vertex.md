@@ -28,7 +28,7 @@ The two-particle Green's function in the particle-hole notation is defined as:
 
 where ![](https://latex.codecogs.com/svg.latex?%5Csmall%20%5Calpha%2C%5Cbeta) are orbital indices and ![](https://latex.codecogs.com/svg.latex?%5Csmall%20%5Csigma%2C%5Csigma%27) are spin indices. The two-particle Green's function in the particle-particle notation follows a frequency shift ![](https://latex.codecogs.com/svg.latex?%5Csmall%20%5Comega%20%5Crightarrow%20%5Comega%20-%20%5Cnu%20-%5Cnu%27).
 
-![conventions_1](https://ibb.co/mn6ue8)
+![conventions_1](https://image.ibb.co/gXT7z8/conventions_1.png)
 
 ---
 
@@ -96,7 +96,7 @@ After the 10 iterations, DMFT convergence may be checked by investing the conver
 ```bash
 hgrep -p 2d_dmft-*.hdf5 siw -3: 1 1 1 -20:20 field=value-im
 ```
-![siw](/uploads/22932f8bf0814746c9b62ac35ba8bb12/siw.png)
+![siw](https://image.ibb.co/kWufK8/siw.png)
 
 ---
 The converged DMFT solution may now be used as a starting point for the two-particle calculation. We generate a new Parameters.in file, where we replace the [General] and the [QMC] section accordingly:
@@ -146,4 +146,4 @@ plt.pcolor(g4iwph[0,0,0,0,:,:,20].real)
 plt.colorbar()
 plt.show() 
 ```
-![vertex](/uploads/6a24c7739a6315bda21b67fd5e3de2c5/vertex.png)
+![vertex](https://image.ibb.co/eg6hXT/vertex.png)
