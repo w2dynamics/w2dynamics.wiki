@@ -1,3 +1,4 @@
+WORK IN PROGRESS
 Here we will calculate the one-particle Green's function and the self-energy of a two orbital Hubbard model with cubic dispersion and apply magnetic field in z-direction. Then the same field is applied along x-direction. A rotation of the former of 90 degrees  around the y-axis reproduces the result of field in x-direction.
 
 ---
