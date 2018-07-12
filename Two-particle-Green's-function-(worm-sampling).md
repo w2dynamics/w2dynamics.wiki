@@ -1,4 +1,5 @@
 In this tutorial the two-particle Green's function for the three-orbital Hubbard model is calculated using *w2dynamics* and worm sampling.
+
 ---
 
 ### The model
