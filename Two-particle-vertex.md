@@ -28,7 +28,7 @@ The two-particle Green's function in the particle-hole notation is defined as:
 
 where ![](https://latex.codecogs.com/svg.latex?%5Csmall%20%5Calpha%2C%5Cbeta) are orbital indices and ![](https://latex.codecogs.com/svg.latex?%5Csmall%20%5Csigma%2C%5Csigma%27) are spin indices. The two-particle Green's function in the particle-particle notation follows a frequency shift ![](https://latex.codecogs.com/svg.latex?%5Csmall%20%5Comega%20%5Crightarrow%20%5Comega%20-%20%5Cnu%20-%5Cnu%27).
 
-![conventions_1](/uploads/302ea1af5c943729458f930a90ac6f7a/conventions_1.png)
+![conventions_1](https://ibb.co/mn6ue8)
 
 ---
 
