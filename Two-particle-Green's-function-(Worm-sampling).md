@@ -24,7 +24,6 @@ H_{\mathrm{int}}^{\mathrm{Kanamori}} = U \sum_m \hat{n}_{m\uparrow} \hat{n}_{m\d
 As input we need the Hamiltonian in the *wannier90* format, i.e. on discrete points in the Brillouin zone.
 
 ```python
-### create_hk.py
 import numpy as np
 
 kpoints = 40
@@ -41,21 +40,20 @@ f=open('hk_3orb','w')
 print >> f,  kpoints**2, 3, 3
 for pos,H in np.ndenumerate(Hk):
     print >> f, kmesh[pos[0]], kmesh[pos[1]], 0
-    print >> f, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-    print >> f, 0, 0, H, 0, 0, 0, 0, 0, 0, 0, 0, 0
-    print >> f, 0, 0, 0, 0, H, 0, 0, 0, 0, 0, 0, 0
-    print >> f, 0, 0, 0, 0, 0, 0, H, 0, 0, 0, 0, 0
-    print >> f, 0, 0, 0, 0, 0, 0, 0, 0, H, 0, 0, 0
-    print >> f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, 0
+    print >> f, H, 0, 0, 0, 0, 0
+    print >> f, 0, 0, H, 0, 0, 0
+    print >> f, 0, 0, 0, 0, H, 0
 f.close()
 ```
 
 ### The parameters file
 
+In the following we assume a single-shot calculation of the multi-orbital two-particle Green's function for simplicity. More often than not it makes sense to converge a DMFT calculation beforehand and then following the procedure for calculating the two-particle Green's function demonstrated here.
+
 ```ini
 [General]
   DOS = ReadIn
-  HkFile = hk_3orb.dat
+  HkFile = hk_3orb
   beta = 10
   NAt = 1
   mu = 1.75
