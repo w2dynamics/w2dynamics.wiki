@@ -98,7 +98,7 @@ hgrep -p 2d_dmft-*.hdf5 siw -3: 1 1 1 -20:20 field=value-im
 ![siw](https://image.ibb.co/kWufK8/siw.png)
 
 ---
-The converged DMFT solution may now be used as a starting point for the two-particle calculation. We generate a new Parameters.in file, where we replace the [General] and the [QMC] section accordingly:
+The converged DMFT solution may now be used as a starting point for the two-particle calculation. We generate a new Parameters.in file, where we replace the parameters in the [General] and the [QMC] section accordingly:
 ```ini
 [General]
   DMFTsteps = 0                 # no. of DMFT steps set to zero                      
