@@ -37,13 +37,8 @@ Hk = -2*t*(np.cos(np.pi*kmesh)[None,:] + np.cos(np.pi*kmesh)[:,None])
 ### write hamiltonian in the wannier90 format to file
 f=open('hk_3orb','w')
 
-### strenght of the magnetic field
-field=0.05
-
 ### header: no. of k-points, no. of wannier functions(bands), no. of bands (ignored)
-### the basis of the matrix is:
-### orb 1 spin up, orb 2 spin up, orb 1 spin down, orb 2 spin down
-print >> f,  kpoints**2, 4, 4
+print >> f,  kpoints**2, 3, 3
 for pos,H in np.ndenumerate(Hk):
     print >> f, kmesh[pos[0]], kmesh[pos[1]], 0
     print >> f, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
@@ -59,17 +54,16 @@ f.close()
 
 ```ini
 [General]
-  DOS = ReadInSO
+  DOS = ReadIn
   HkFile = hk_3orb.dat
   beta = 10
   NAt = 1
   mu = 1.75
   magnetism = para
-  DMFTsteps = 3
+  DMFTsteps = 0
+  StatisticSteps = 0
+  WormSteps = 1
   FileNamePrefix = 2p
-  fileold = dmft_sz-2018-07-01-Sun-15-09-45.hdf5
-  readold = 10
-  mixing = 0.75
 [Atoms]
 [[1]]
   Hamiltonian = Kanamori
@@ -77,7 +71,7 @@ f.close()
   Udd = 2.0
   Jdd = 0.5
   Vdd = 1.0
-  Nd = 2
+  Nd = 3
 [QMC]
   Nwarmups = 200000
   Nmeas = 100000
