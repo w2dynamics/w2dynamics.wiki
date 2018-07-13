@@ -134,7 +134,7 @@ In the following we assume a single-shot calculation of the multi-orbital two-pa
   WormComponents        = 1 #, 8, 15, 22, 29, 36, 43, 57, 71, 75, 82, 85, 92, 117, 127, 149, 156, 169, 176, 191, 211, 218, 232, 246, 253, 260, 267, 274, 281, 288, 292, 302, 327, 334, 337, 344, 366, 386, 401, 408, 421, 428, 435, 442, 445, 452, 477, 487, 505, 512, 519, 526, 533, 540, 547, 561, 575, 593, 600, 603, 610, 635, 645, 652, 662, 687, 694, 697, 704, 722, 736, 750, 757, 764, 771, 778, 785, 792, 810, 820, 845, 852, 855, 862, 869, 876, 889, 896, 911, 931, 953, 960, 963, 970, 995, 1005, 1009, 1016, 1023, 1030, 1037, 1044, 1051, 1065, 1079, 1086, 1106, 1121, 1128, 1141, 1148, 1170, 1180, 1205, 1212, 1215, 1222, 1226, 1240, 1254, 1261, 1268, 1275, 1282, 1289, 1296 # non-vanishing components in three-orbital model with Kanamori
 ```
 
-The parameter Nwarmups2Plus determines the number of steps taken during the rebalancing of the worm space relative to partition function space (WormSearchEta=1) in order to determine a reasonable WormEta. Nwarmups2Plus must be set alongside Nwarmups but may be chosen smaller.
+The parameter "Nwarmups2Plus" determines the number of steps taken during the rebalancing of the worm space relative to partition function space ("WormSearchEta=1") in order to determine a reasonable WormEta. "Nwarmups2Plus" must be set alongside "Nwarmups", but may be chosen smaller.
 
 
 Towards the end of the parameter file we have defined to only measure the first flavor-component of the two-particle Green's function with the parameter "WormComponents". Additionally, all further non-vanishing components (valid for the three-orbital Hubbard model with Kanamori interaction) are supplied as a comment.  
