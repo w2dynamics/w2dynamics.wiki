@@ -170,4 +170,4 @@ plt.show()
 
 ---
 
-Other worm estimators, such as the equal-time estimators for the two-particle Green's function or the equation of motion for the self-energy (i.e. improved estimators) can be measured in a similar way by replacing WormMeasG4iw with the corresponding flags.
+Other worm estimators, such as the equal-time estimators for the two-particle Green's function or the equation of motion for the self-energy (i.e. improved estimators) can be measured in a similar way by replacing "WormMeasG4iw" with the corresponding estimator flags in the parameter file.
