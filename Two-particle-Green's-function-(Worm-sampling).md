@@ -140,3 +140,9 @@ The parameter Nwarmups2Plus determines the number of steps taken during the reba
 Towards the end of the parameter file we have defined to only measure the first flavor-component of the two-particle Green's function with the parameter "WormComponents". Additionally, all further non-vanishing components (valid for the three-orbital Hubbard model with Kanamori interaction) are supplied as a comment.  
   
 If the actual non-vanishing components are not known in the beginning, one may completely omit the parameter "WormComponents". In this case the code attempts to sample all (2*nbands)**4 -> 1296 components, only storing the non-vanishing contributions.  
+
+### Output
+
+After the calculation has terminated one should carefully check the output.
+
+The hdf5-output file for component sampling has a somewhat different structure than other output files generated with *w2dynamics*. This is because only storing non-vanishing components of the two-particle Green's function implicitly introduces a sparse storage structure. More so, the *hgrep* tool is rather limited with respect to two-particle quantities. Thus, we again consider *h5py* and *matplotlib* to illustrate the file structure and generate sample output.
