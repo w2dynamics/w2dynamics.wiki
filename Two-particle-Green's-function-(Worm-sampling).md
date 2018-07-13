@@ -146,3 +146,24 @@ If the actual non-vanishing components are not known in the beginning, one may c
 After the calculation has terminated one should carefully check the output.
 
 The hdf5-output file for component sampling has a somewhat different structure than other output files generated with *w2dynamics*. This is because only storing non-vanishing components of the two-particle Green's function implicitly introduces a sparse storage structure. More so, the *hgrep* tool is rather limited with respect to two-particle quantities. Thus, we again consider *h5py* and *matplotlib* to illustrate the file structure and generate sample output.
+
+```python
+import h5py
+
+f=h5py.File("2p-2018-07-12-Thu-16-18-48.hdf5","r")
+g4=f["worm-001/ineq-001/g4iw-worm/00001/value"].value
+```
+
+We extract the measured component of the two-particle Green's function from the hdf5-output
+by supplying the corresponding path (in case this is unknown one can navigate the hdf5 file using f[*path*].items() to list the groups contained for the relative path).
+
+We can then plot a slice of the measured quantity with *matplotlib*:
+```python
+import numpy as np
+from matplotlib import pyplot as plt 
+
+plt.pcolormesh(g4[:,:,g4.shape[-1]//2].real)
+plt.show()
+```
+
+![3orb_slice](https://image.ibb.co/nDR21o/vertex_3orb.png)
