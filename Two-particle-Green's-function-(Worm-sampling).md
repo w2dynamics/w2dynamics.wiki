@@ -1,4 +1,3 @@
-WORK IN PROGRESS
 In this tutorial the two-particle Green's function for the three-orbital Hubbard model is calculated using *w2dynamics* and worm sampling.
 
 ---
@@ -56,6 +55,34 @@ While in traditional worm sampling, different components of the two-particle Gre
 
 ![component_sampling](https://image.ibb.co/n4pYNT/component_sampling.png)
 
+For component sampling it makes sense to define flavor-mappings from band-spin patterns to a single index, i.e.:
+
+![](https://latex.codecogs.com/gif.latex?\large&space;G^{(2)}_{b_1&space;\sigma_1,&space;b_2&space;\sigma_2,&space;b_3&space;\sigma_3,&space;b_4&space;\sigma_4}&space;&\rightarrow&space;G^{(2)}_{i})
+
+For the implementation of the flavor-mappings we can use existing functions of the w2dynamics package (located in the auxiliaries folder of the source directory). Here we show how to calculate the mappings from index to patterns (and vice-versa) for the two-particle Green's function in the three-orbital case:
+
+```python
+from auxiliaries import compoundIndex as ci
+
+# convert index to spin-band pattern for 4 operators
+# and a single orbital/band
+nbands = 3; noper = 4 
+
+print "Component → Group \n"
+
+for index in xrange(1,(2*nbands)**noper+1):
+    #index to pattern and pattern to index
+    bs,b,s = ci.index2component_general(nbands,noper,index)
+    index_back = ci.component2index_general(nbands, noper, b, s)
+    print "G%d%d%d%d → %d" % (s[0],s[1],s[2],s[3],index)
+```
+
+Which produces all possible flavor mappings:
+
+G00,00,00,00 → 1  
+G00,00,00,01 → 2  
+...
+
 ### The parameters file
 
 In the following we assume a single-shot calculation of the multi-orbital two-particle Green's function for simplicity. More often than not it makes sense to converge a DMFT calculation beforehand and then following the procedure for calculating the two-particle Green's function demonstrated here.
@@ -85,7 +112,7 @@ In the following we assume a single-shot calculation of the multi-orbital two-pa
 [QMC]
   Eigenbasis            = 1
   Nwarmups              = 3e7
-  Nmeas                 = 2e6
+  Nmeas                 = 3e6
   NCorr                 = 50
   Ntau                  = 1000
   Niw                   = 2000
@@ -106,3 +133,10 @@ In the following we assume a single-shot calculation of the multi-orbital two-pa
 
   WormComponents        = 1 #, 8, 15, 22, 29, 36, 43, 57, 71, 75, 82, 85, 92, 117, 127, 149, 156, 169, 176, 191, 211, 218, 232, 246, 253, 260, 267, 274, 281, 288, 292, 302, 327, 334, 337, 344, 366, 386, 401, 408, 421, 428, 435, 442, 445, 452, 477, 487, 505, 512, 519, 526, 533, 540, 547, 561, 575, 593, 600, 603, 610, 635, 645, 652, 662, 687, 694, 697, 704, 722, 736, 750, 757, 764, 771, 778, 785, 792, 810, 820, 845, 852, 855, 862, 869, 876, 889, 896, 911, 931, 953, 960, 963, 970, 995, 1005, 1009, 1016, 1023, 1030, 1037, 1044, 1051, 1065, 1079, 1086, 1106, 1121, 1128, 1141, 1148, 1170, 1180, 1205, 1212, 1215, 1222, 1226, 1240, 1254, 1261, 1268, 1275, 1282, 1289, 1296 # non-vanishing components in three-orbital model with Kanamori
 ```
+
+The parameter Nwarmups2Plus determines the number of steps taken during the rebalancing of the worm space relative to partition function space (WormSearchEta=1) in order to determine a reasonable WormEta. Nwarmups2Plus must be set alongside Nwarmups but may be chosen smaller.
+
+
+Towards the end of the parameter file we have defined to only measure the first flavor-component of the two-particle Green's function with the parameter "WormComponents". Additionally, all further non-vanishing components (valid for the three-orbital Hubbard model with Kanamori interaction) are supplied as a comment.  
+  
+If the actual non-vanishing components are not known in the beginning, one may completely omit the parameter "WormComponents". In this case the code attempts to sample all (2*nbands)**4 -> 1296 components, only storing the non-vanishing contributions.  
