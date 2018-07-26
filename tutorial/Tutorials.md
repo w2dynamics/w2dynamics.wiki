@@ -1,4 +1,6 @@
-Various Examples:
+This page collects various Tutorials.
+We recommend you start with the pedagogical example on the Bethe lattice 
+to help you make your first steps. The other examples give details on more advanced use cases.
 
   - [Bethe lattice](Bethe-lattice)
   - [Density-density-and-Kanamori-interacting:-a-two-orbital-model](https://github.com/w2dynamics/w2dynamics/wiki/Density-density-and-Kanamori-interacting:-a-two-orbital-model)
