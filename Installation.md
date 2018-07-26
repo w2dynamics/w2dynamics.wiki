@@ -99,19 +99,29 @@ Use above instructions, but instead of `cmake ..`, use the following:
             -DBLAS_LIBRARIES=/opt/OpenBLAS/lib/libopenblas.so \
             -DLAPACK_LIBRARIES=/opt/OpenBLAS/lib/libopenblas.so ..
 
-## ifort + MKL(ifort currently not working(Aug. 2017))
+## Intel 2018 + MKL
+We have tested this with the Intel Cluster Edition 2018u3 installed to a plain Debian-9 system.
+We assume that the Intel Compiler is installed under /opt/intel.
+First you need to source the relevant environment variables of the Intel Compiler:
+
+   $ source /opt/intel/bin/compilervars.sh intel64
+
+Then use general build instructions, but instead of `cmake ..`, use the following:
+
+   $ cmake -DCMAKE_CXX_COMPILER=icpc -DCMAKE_Fortran_COMPILER=ifort -DLAPACK_LIBRARIES="-lmkl_intel_ilp64 -lmkl_sequential -lmkl_core" ..
+
+
+## ifort-10 + MKL (untested)
 
 First you need to source the relevant mkl environment variables: 
 
-    $ source /opt/intel/mkl/bin/mklvars.sh intel64
+    $ source /opt/intel/mkl/10.1.0.015/tools/environment/mklvarsem64t.sh 
 
-Use above instructions, but instead of `cmake ..`, use the following:
+Then use general build instructions, but instead of `cmake ..`, use the following:
 
-    $ cmake -DPYTHON_LIBRARY=/opt/python/lib/libpython2.7.so \
-            -DPYTHON_INCLUDE_DIR=/opt/python/include/python2.7/ \
-            -DPYTHON_EXECUTABLE=/opt/python/bin/python \
-            -DCMAKE_Fortran_COMPILER=ifort \
-            -DBLAS_LIBRARIES=-lmkl_rt -DLAPACK_LIBRARIES=-lmkl_rt ..
+    $ cmake -DCMAKE_Fortran_COMPILER=ifort \
+            -DBLAS_LIBRARIES="-lmkl_em64t -liomp5 -lpthread -lm" \
+            -DLAPACK_LIBRARIES=-lmkl_em64t ..
 
 # Instructions for building in Würzburg.
 Executing the default installation instructions yields a binary compiled with ifort 10 and linked against the system lapack implementation(ATLAS). Specific installation instructions follow
@@ -124,19 +134,8 @@ Use above instructions, but instead of `cmake ..`, use the following:
 
     $ cmake -DCMAKE_Fortran_COMPILER=gfortran ..
 
-## ifort + MKL
-
-First you need to source the relevant mkl environment variables: 
-
-    $ source /opt/intel/mkl/10.1.0.015/tools/environment/mklvarsem64t.sh 
-
-Then use general build instructions, but instead of `cmake ..`, use the following:
-
-    $ cmake -DCMAKE_Fortran_COMPILER=ifort \
-            -DBLAS_LIBRARIES="-lmkl_em64t -liomp5 -lpthread -lm" \
-            -DLAPACK_LIBRARIES=-lmkl_em64t ..
-
-
+## Intel 2018 toolchain
+This follows the instruction steps from the section on Intel 2018 above.
 # Instructions for building on the VSC3
 
 The VSC3 has a module system. So please check that the right modules are loaded.
