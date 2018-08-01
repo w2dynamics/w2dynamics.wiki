@@ -155,14 +155,13 @@ The following was reported to work with the Intel Compiler:
 
 Load modules:
 
-    $ module load nfft/3.3.2
+    $ module purge
+    $ module load intel/17 intel-mpi/2017 intel-mkl/2017 mpioff/1.0 fftw/3.3.4-DP hdf5/1.8.14-SERIAL nfft/3.3.2 python/2.7 mpi4py/2.0.0 numpy/1.12.0 h5py/2.7.0 scipy/0.18.0
 
 Then use general build instructions, but instead of `cmake ..`, use the following:
 
-    $ cmake -DMPI_CXX_COMPILER=/cm/shared/apps/intel/compilers_and_libraries_2016.1.150/linux/mpi/intel64/bin/mpiicpc \
-            -DMPI_Fortran_COMPILER=/cm/shared/apps/intel/compilers_and_libraries_2016.1.150/linux/mpi/intel64/bin/mpiifort \
-            -DNFFT_LIBRARIES=/opt/sw/x86_64/glibc-2.17/ivybridge-ep/nfft/3.3.2/intel/14/lib/libnfft3.so \
-            -DPYTHON_LIBRARY=/opt/sw/x86_64/glibc-2.17/ivybridge-ep/python/2.7.11/intel/14/lib/libpython2.7.so ..
+    $ cmake -DMPI_CXX_COMPILER=mpiicpc -DMPI_Fortran_COMPILER=mpiifort -DNFFT_LIBRARIES=$VSC_NFFT_LIB/libnfft3.so ..
+
 # SuperMUC(LRZ München)
 You have to download and compile NFFT for yourself, the installer can't do this for you on the supermuc.
 Additionally:
