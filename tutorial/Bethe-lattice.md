@@ -154,9 +154,10 @@ gnuplot --persist plot_siw.gnu
 
 ---
 
-### Comment on autocorrelation
+### Comment on autocorrelation and thermalisation
 
-Since a Markov Chain only changes a small part of a Monte Carlo configuration, the configurations generated are not independent. As a rule of thumb one can say, if all operators of the expansion have been replaced (added or removed) since the last measurement, then the new configuration can be regarded as uncorrelated with respect to the old one. 
+Like any Monte Carlo procedure along a Markov chain, CT-HYB is subject to autocor-
+relation. As many measurements in CT-HYB are expensive, one would like to measure only un-correlated samples. Measuring the autocorrelation time is also complicated and expensive, therefore we usually take the average “renewal time” of the trace ![](https://latex.codecogs.com/gif.latex?%5Cleft%3C%20k%20%5Cright%3E%20/%20R_%7B%5Cmathrm%7Brem%7D%7D), where ![](https://latex.codecogs.com/gif.latex?%5Cleft%3C%20k%20%5Cright%3E) is the mean expansion order and ![](https://latex.codecogs.com/gif.latex?R_%7B%5Cmathrm%7Brem%7D%7D) is the acceptance rate of removing an operator pair.
 
 We plot the histogram of the total number of impurity operators and find the average to be 13
 
