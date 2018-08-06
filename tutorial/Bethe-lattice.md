@@ -156,13 +156,12 @@ gnuplot --persist plot_siw.gnu
 
 ### Comment on autocorrelation and thermalisation
 
-Like any Monte Carlo procedure along a Markov chain, CT-HYB is subject to autocor-
-relation. As many measurements in CT-HYB are expensive, one would like to measure only un-correlated samples. Measuring the autocorrelation time is also complicated and expensive, therefore we usually take the average “renewal time” of the trace ![](https://latex.codecogs.com/gif.latex?%5Cleft%3C%20k%20%5Cright%3E%20/%20R_%7B%5Cmathrm%7Brem%7D%7D), where ![](https://latex.codecogs.com/gif.latex?%5Cleft%3C%20k%20%5Cright%3E) is the mean expansion order and ![](https://latex.codecogs.com/gif.latex?R_%7B%5Cmathrm%7Brem%7D%7D) is the acceptance rate of removing an operator pair.
+Like any Monte Carlo procedure along a Markov chain, CT-HYB is subject to autocorrelation. As many measurements in CT-HYB are expensive, one would like to measure only un-correlated samples. Measuring the autocorrelation time is also complicated and expensive, therefore we usually take the average “renewal time” of the trace ![](https://latex.codecogs.com/gif.latex?%5Cleft%3C%20k%20%5Cright%3E%20/%20R_%7B%5Cmathrm%7Brem%7D%7D), where ![](https://latex.codecogs.com/gif.latex?%5Cleft%3C%20k%20%5Cright%3E) is the mean expansion order and ![](https://latex.codecogs.com/gif.latex?R_%7B%5Cmathrm%7Brem%7D%7D) is the acceptance rate of removing an operator pair.
 
-We plot the histogram of the total number of impurity operators and find the average to be 13
+We get the mean expansion order
 
 ```
-# plot_siw.gnu
+# plot_hist.gnu
 set xrange [0:50]
 p \
 '< hgrep latest hist-glob 10 1' u 3:4 w lp pt 7 ps 0.5
@@ -170,7 +169,7 @@ p \
 
 ![](https://image.ibb.co/mOA43T/bethe_3_hist.png)
 
-and the acceptance rate of insertion or removal steps.
+and the acceptance rate of insertion or removal steps:
 
 ```bash
 hgrep latest accept-ins 10
@@ -183,7 +182,9 @@ dmft-010    1     4            nan           nan
 dmft-010    1     5            nan           nan
 ```
 
-This gives an autocorrelation time of 13/0.21=62 Monte Carlo steps. The initial setting of the NCorr=30 parameter has the same order of magnitude and therefore is ok.
+This gives a renewal time of 13/0.21=62 Monte Carlo steps. The initial setting of the NCorr=30 parameter has the same order of magnitude and therefore is ok.
+
+Each CTHYB run starts from a zero-configuration, i.e. the atomic limit, a certain amount of initial configurations has to be discarded. We set this number of thermalization steps to some 10-100 times of Ncorr. In some cases (close to 2nd order phase transitions or very low temperatures) these estimates can be very bad and have to be checked much more carevully by e.g. observing observables over time = Monte Carlo steps. 
 
 ---
 
