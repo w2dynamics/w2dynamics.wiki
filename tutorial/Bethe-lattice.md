@@ -190,11 +190,11 @@ In some cases (close to 2nd order phase transitions or very low temperatures) th
 Setting Ncorr badly only results in lower performance (measuring too often, or discarding good samples), but a too low number of Nwarmups can lead to wrong results, since un-thermalized samples are measured.
 For extreme cases the number of thermalization steps has to be checked very carefull, e.g. by observing observables over time = Monte Carlo steps. 
 
-This careful check can be switched on by setting Gtau_mid_step=1 in the [[QMC]] section. Then a new observable gtau-mid-step appears,
+This careful check can be switched on by setting Gtau_mid_step=1 in the [[QMC]] section. Then a new observable gtau-mid-step appears, which is the average of the Greens function in the intervall ![](https://latex.codecogs.com/gif.latex?%5Ctau%20%5Cin%20%5B0.4%20%5Cbeta%2C%200.6%20%5Cbeta%5D).
 
 ![](https://image.ibb.co/gAaSYz/bethe_inmeas.png)
 
-which shows that there is no trend visible over time, i.e. the runs was correctly thermalized.
+It shows that there is no trend visible over time, i.e. the runs was correctly thermalized.
 
 ---
 
