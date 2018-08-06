@@ -184,7 +184,11 @@ dmft-010    1     5            nan           nan
 
 This gives a renewal time of 13/0.21=62 Monte Carlo steps. The initial setting of the NCorr=30 parameter has the same order of magnitude and therefore is ok.
 
-Each CTHYB run starts from a zero-configuration, i.e. the atomic limit, a certain amount of initial configurations has to be discarded. We set this number of thermalization steps to some 10-100 times of Ncorr. In some cases (close to 2nd order phase transitions or very low temperatures) these estimates can be very bad and have to be checked much more carevully by e.g. observing observables over time = Monte Carlo steps. 
+Each CTHYB run starts from a zero-configuration, i.e. the atomic limit. Therefore a certain amount of initial configurations has to be discarded. We set this number of thermalization steps to some 10-100 times of Ncorr. 
+
+In some cases (close to 2nd order phase transitions or very low temperatures) these estimates can be very bad!
+Setting Ncorr badly only results in lower performance (measuring too often, or discarding good samples), but a too low number of Nwarmups can lead to wrong results, since un-thermalized samples are measured.
+For extreme cases the number of thermalization steps has to be checked very carefull, e.g. by observing observables over time = Monte Carlo steps. 
 
 ---
 
