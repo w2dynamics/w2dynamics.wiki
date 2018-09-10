@@ -158,13 +158,13 @@ p \
 
 A general rotation of a spin around a axis n is given by [cite sakurai]
 
-![](https://latex.codecogs.com/gif.latex?%5Clarge%20R_%7B%5Cvec%7Bn%7D%7D%28%5Calpha%29%20%3D%20%5Cmathrm%7Bcos%7D%28%5Calpha/2%29-i%20%5Cvec%7B%5Csigma%7D%5C%2C%20%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%5C%5C%20%5Ccolor%7Bwhite%7D...............%20%5Ccolor%7Bblack%7D%20%3D%20%5Cbegin%7Bpmatrix%7D%20%5Cmathrm%7Bcos%7D%28%5Calpha/2%29%20-%20i%20n_z%5C%2C%20%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%26%20%28-in_z-in_y%29%5C%2C%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%5C%5C%20%28-in_x&plus;n_y%29%5C%2C%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%26%20%5Cmathrm%7Bcos%7D%28%5Calpha/2%29&plus;in_z%5C%2C%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%5Cend%7Bpmatrix%7D)
+![](https://latex.codecogs.com/gif.latex?%5Clarge%20R_%7B%5Cvec%7Bn%7D%7D%28%5Calpha%29%20%3D%20%5Cmathrm%7Bcos%7D%28%5Calpha/2%29-i%20%5Cvec%7B%5Csigma%7D%5C%2C%20%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%5C%5C%20%5Ccolor%7Bwhite%7D...............%20%5Ccolor%7Bblack%7D%20%3D%20%5Cbegin%7Bpmatrix%7D%20%5Cmathrm%7Bcos%7D%28%5Calpha/2%29%20-%20i%20n_z%5C%2C%20%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%26%20%28-in_x-n_y%29%5C%2C%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%5C%5C%20%28-in_x&plus;n_y%29%5C%2C%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%26%20%5Cmathrm%7Bcos%7D%28%5Calpha/2%29&plus;in_z%5C%2C%5Cmathrm%7Bsin%7D%28%5Calpha/2%29%20%5Cend%7Bpmatrix%7D)
 
 <!--
 R_{\vec{n}}(\alpha) = \mathrm{cos}(\alpha/2)-i \vec{\sigma}\, \mathrm{sin}(\alpha/2) \\
 \color{white}............... \color{black} = \begin{pmatrix} 
 \mathrm{cos}(\alpha/2) - i n_z\, \mathrm{sin}(\alpha/2) &
-(-in_z-in_y)\,\mathrm{sin}(\alpha/2) \\ 
+(-in_x-n_y)\,\mathrm{sin}(\alpha/2) \\ 
 (-in_x+n_y)\,\mathrm{sin}(\alpha/2) & 
 \mathrm{cos}(\alpha/2)+in_z\,\mathrm{sin}(\alpha/2)
  \end{pmatrix}
