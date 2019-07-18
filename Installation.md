@@ -133,7 +133,8 @@ First you need to source the relevant environment variables of the Intel Compile
 
 Then use general build instructions, but instead of `cmake ..`, use the following:
 
-    $ cmake -DCMAKE_CXX_COMPILER=icpc -DCMAKE_Fortran_COMPILER=ifort -DLAPACK_LIBRARIES="-lmkl_intel_ilp64 -lmkl_sequential -lmkl_core" ..
+    $ cmake -DCMAKE_CXX_COMPILER=icpc -DCMAKE_Fortran_COMPILER=ifort \
+            -DLAPACK_LIBRARIES="-lmkl_intel_ilp64 -lmkl_sequential -lmkl_core" ..
 
 
 ## ifort-10 + MKL (untested)
@@ -156,11 +157,14 @@ The following was reported to work with the Intel Compiler:
 Load modules:
 
     $ module purge
-    $ module load intel/17 intel-mpi/2017 intel-mkl/2017 mpioff/1.0 fftw/3.3.4-DP hdf5/1.8.14-SERIAL nfft/3.3.2 python/2.7 mpi4py/2.0.0 numpy/1.12.0 h5py/2.7.0 scipy/0.18.0
+    $ module load intel/17 intel-mpi/2017 intel-mkl/2017 mpioff/1.0 fftw/3.3.4-DP \
+                  hdf5/1.8.14-SERIAL nfft/3.3.2 python/2.7 mpi4py/2.0.0 numpy/1.12.0 \
+                  h5py/2.7.0 scipy/0.18.0
 
 Then use general build instructions, but instead of `cmake ..`, use the following:
 
-    $ cmake -DMPI_CXX_COMPILER=mpiicpc -DMPI_Fortran_COMPILER=mpiifort -DNFFT_LIBRARIES=$VSC_NFFT_LIB/libnfft3.so ..
+    $ cmake -DMPI_CXX_COMPILER=mpiicpc -DMPI_Fortran_COMPILER=mpiifort \
+            -DNFFT_LIBRARIES=$VSC_NFFT_LIB/libnfft3.so ..
 
 # SuperMUC(LRZ München)
 You have to download and compile NFFT for yourself, the installer can't do this for you on the supermuc.
