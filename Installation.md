@@ -175,4 +175,25 @@ Compilation of NFFT:
 fix the LD_LIBRARY_PATH:
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/lib/
 
+# Installing on Anaconda
 
+Installing under Anaconda, one has to be careful to set the correct paths for compilers.
+
+    $ which gcc    # or icc for intel etc.
+    $ which g++
+    $ which gfortran
+
+Then make a new environment:
+
+    $ conda create -n w2dyn
+    $ conda activate w2dyn
+    $ conda install scipy h5py mpi4py configobj
+
+Now, perform the build, where you 
+
+    $ mkdir build
+    $ cd build
+    $ CC=<CCOMPILER> CXX=<CXXCOMPILER> FC=<FCOMPILER> cmake ..
+    $ NPY_DISTUTILS_APPEND_FLAGS=1 make
+
+Thanks to Andreas Weh for the instructions!
