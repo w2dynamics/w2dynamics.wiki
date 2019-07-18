@@ -179,9 +179,9 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/lib/
 
 Installing under Anaconda, one has to be careful to set the correct paths for compilers.
 
-    $ which gcc    # or icc for intel etc.
-    $ which g++
-    $ which gfortran
+    $ my_cc=$(which gcc)        # or icc for intel etc.
+    $ my_cxx=$(which g++)
+    $ my_fc=$(which gfortran)
 
 Then make a new environment:
 
@@ -193,7 +193,7 @@ Now, perform the build, where you
 
     $ mkdir build
     $ cd build
-    $ CC=<CCOMPILER> CXX=<CXXCOMPILER> FC=<FCOMPILER> cmake ..
+    $ CC=$my_cc CXX=$my_cxx FC=$my_fc cmake ..
     $ NPY_DISTUTILS_APPEND_FLAGS=1 make
 
 Thanks to Andreas Weh for the instructions!
