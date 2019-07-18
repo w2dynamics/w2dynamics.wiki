@@ -103,15 +103,15 @@ ifort + MKL(ifort currently not working(Aug. 2017))
 
 First you need to source the relevant mkl environment variables:
 
-$ source /opt/intel/mkl/bin/mklvars.sh intel64
+    $ source /opt/intel/mkl/bin/mklvars.sh intel64
 
 Use above instructions, but instead of cmake .., use the following:
 
-$ cmake -DPYTHON_LIBRARY=/opt/python/lib/libpython2.7.so \
-        -DPYTHON_INCLUDE_DIR=/opt/python/include/python2.7/ \
-        -DPYTHON_EXECUTABLE=/opt/python/bin/python \
-        -DCMAKE_Fortran_COMPILER=ifort \
-        -DBLAS_LIBRARIES=-lmkl_rt -DLAPACK_LIBRARIES=-lmkl_rt ..
+    $ cmake -DPYTHON_LIBRARY=/opt/python/lib/libpython2.7.so \
+            -DPYTHON_INCLUDE_DIR=/opt/python/include/python2.7/ \
+            -DPYTHON_EXECUTABLE=/opt/python/bin/python \
+            -DCMAKE_Fortran_COMPILER=ifort \
+            -DBLAS_LIBRARIES=-lmkl_rt -DLAPACK_LIBRARIES=-lmkl_rt ..
 
 # Instructions for building in Würzburg.
 Executing the default installation instructions yields a binary compiled with ifort 10 and linked against the system lapack implementation(ATLAS). Specific installation instructions follow
@@ -170,10 +170,13 @@ Modules:
 1) admin/1.0   2) tempdir/1.0   3) lrztools/1.0   4) intel/17.0   5) mkl/2017   6) poe/1.4   7) lrz/default   8) cmake/3.4   9) szip/2.1  10) hdf5/serial/1.8.15  11) python/2.7_anaconda_mpi  12) git/latest  13) fftw/serial/3.3
 
 Compilation of NFFT:
-./configure --prefix=$HOME  --with-fftw3-libdir="$FFTW_LIBDIR" --with-fftw3-includedir="/lrz/sys/libraries/fftw/3.3.3/include/"
+
+    $ ./configure --prefix=$HOME  --with-fftw3-libdir="$FFTW_LIBDIR" \
+                  --with-fftw3-includedir="/lrz/sys/libraries/fftw/3.3.3/include/"
 
 fix the LD_LIBRARY_PATH:
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/lib/
+
+    $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/lib/
 
 # Installing on Anaconda
 
