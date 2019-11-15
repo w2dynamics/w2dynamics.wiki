@@ -2,22 +2,29 @@
 Here's how to install w2dynamics. These instruction should work on any standard desktop machine that feature a Fortran compiler and a lapack implementation in a common location.
 
 ## Prerequisites
-- cmake > 2.8.5 (REQUIRED)
-- Fortran-90 compatible Fortran compiler (REQUIRED)
-- C++ compiler that at least exposes the C++11 RNG. (REQUIRED, only trivial fallback provided)
-- working MPI implementation(REQUIRED)
-- BLAS and LAPACK libraries(REQUIRED)
-- Python interpreter > 2.4(REQUIRED)
-- FFTW (REQUIRED)
-- NFFT(OPTIONAL)
-- python-numpy > 1.2 (OPTIONAL)
-- libhdf5 > 1.6 with Fortran bindings (OPTIONAL)
-- mpi4py (OPTIONAL)
-- h5py (OPTIONAL)
-- scipy > 0.6 with f2py (OPTIONAL)
-- python-configobj (OPTIONAL)
 
-Basically the installer should take care that all the necessary prerequisites are available. The installer will take care of those missing dependencies that are marked as optional. To do that it either uses python-pip or installs it if it's not available. For that magic to work further packages might be required, e.g. a python that can execute pip, ca-certificates, python development libraries(that's python-dev on Debian)and curl or wget.
+Required:
+
+- cmake > 2.8.5
+- Fortran-90 compatible Fortran compiler
+- C++ compiler that at least exposes the C++11 RNG.
+- working MPI implementation
+- BLAS and LAPACK libraries
+- Python interpreter 2.7 or >= 3.0
+- FFTW3
+
+Optional (the installer will attempt to install these dependencies if they cannot be found):
+
+- NFFT
+- numpy >= 1.2  with f2py
+- libhdf5 >= 1.6 with Fortran bindings
+- mpi4py
+- h5py
+- scipy >= 0.8
+- configobj
+
+For the installer to be able to install optional dependencies, it either uses python-pip or installs it if it's not available. For that magic to work further packages might be required, e.g. a python that can execute pip, ca-certificates, python development libraries(that's python-dev on Debian)and curl or wget.
+
 
 ### Manual installation of pre-requisites
 
