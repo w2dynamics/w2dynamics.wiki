@@ -1,7 +1,8 @@
-# General Instructions
+General Instructions
+====================
 Here's how to install w2dynamics. These instruction should work on any standard desktop machine that feature a Fortran compiler and a lapack implementation in a common location.
 
-## Prerequisites
+### Prerequisites ###
 
 Required:
 
@@ -25,8 +26,7 @@ Optional (the installer will attempt to install these dependencies if they canno
 
 For the installer to be able to install optional dependencies, it either uses python-pip or installs it if it's not available. For that magic to work further packages might be required, e.g. a python that can execute pip, ca-certificates, python development libraries(that's python-dev on Debian)and curl or wget.
 
-
-### Manual installation of pre-requisites
+### Manual installation of pre-requisites ###
 
 When installing on a local machine, we recommend installing available prerequisites manually, since this is the cleaner and usually more straight-forward option:
 
@@ -41,7 +41,8 @@ When installing on a local machine, we recommend installing available prerequisi
                          python2-configobj lapack fftw 
 
 
-## Installation
+### Installation ###
+
 Having said that the actual configuration and installation step is as follows:
 In the w2dynamics source directory you do:
 
@@ -59,12 +60,14 @@ to create CTQMC. Or
 
 to create the maxent binary. NFFT is fetched if missing, if other libraries are missing you just get an error indicating that they are missing. We now get the pip installer in case some relevant python libraries are missing. After compilation of the "all" target you can run make test to run the testsuite with make test.
 
-# Instructions for building on MacOS
+Instructions for building on MacOS
+==================================
 Here we collect the installation instructions for various alternative package managers on MacOS.
 in any case you need the prerequisites mentioned in the section above. There is no need to 
 install an additional Lapack and Blas Library since MacOS already brings its own via the Accelerate framework.
 
-## Installation using brew.
+### Installation using brew. ###
+
 We can report successful builds using the brew package manager with the following packages:
 - cmake version 3.7.2
 - GNU Fortran (Homebrew GCC 7.1.0) 7.1.0
@@ -75,14 +78,20 @@ We can report successful builds using the brew package manager with the followin
 - homebrew/science/hdf5: stable 1.10.1 (bottled)
 - python-configobj probably installed via pip.
 
-## Installation using macports
+### Installation using macports ###
+
 We have observed succesful builds using the following:
 
     $ sudo port install cmake gcc fftw3 py27-scipy py27-h5py py27-mpi4py py27-configobj
 
-# Instructions for building on the HCLM
 
-## gfortran and OpenBLAS
+Installation on specific clusters
+=================================
+
+Installation on HCLM
+--------------------
+
+### gfortran and OpenBLAS ###
 
 Use above instructions, but instead of `cmake ..`, use the following:
 
@@ -95,7 +104,7 @@ Use above instructions, but instead of `cmake ..`, use the following:
 
 Note that the cmake line above may also be used by people using Anaconda to point cmake to their `$ANACONDA_HOME` by replacing `/opt/python` with `$ANACONDA_HOME` .
 
-## ifort and OpenBLAS(ifort currently not working(Aug. 2017))
+### ifort and OpenBLAS(ifort currently not working(Aug. 2017)) ###
 
 Use above instructions, but instead of `cmake ..`, use the following:
 
@@ -120,10 +129,12 @@ Use above instructions, but instead of cmake .., use the following:
             -DCMAKE_Fortran_COMPILER=ifort \
             -DBLAS_LIBRARIES=-lmkl_rt -DLAPACK_LIBRARIES=-lmkl_rt ..
 
-# Instructions for building in Würzburg.
+Installation on the Würzburg cluster
+------------------------------------
+
 Executing the default installation instructions yields a binary compiled with ifort 10 and linked against the system lapack implementation(ATLAS). Specific installation instructions follow
 
-## gfortran + default BLAS implementation
+### gfortran + default BLAS implementation ###
 
 The instructions to compile with gfortran and ATLAS are as follows.
 
@@ -131,7 +142,8 @@ Use above instructions, but instead of `cmake ..`, use the following:
 
     $ cmake -DCMAKE_Fortran_COMPILER=gfortran ..
 
-## Intel 2018 + MKL
+### Intel 2018 + MKL ###
+
 We have tested this with the Intel Cluster Edition 2018u3 installed to a plain Debian-9 system.
 We assume that the Intel Compiler is installed under /opt/intel.
 First you need to source the relevant environment variables of the Intel Compiler:
@@ -144,7 +156,7 @@ Then use general build instructions, but instead of `cmake ..`, use the followin
             -DLAPACK_LIBRARIES="-lmkl_intel_ilp64 -lmkl_sequential -lmkl_core" ..
 
 
-## ifort-10 + MKL (untested)
+### ifort-10 + MKL (untested) ###
 
 First you need to source the relevant mkl environment variables: 
 
@@ -156,27 +168,44 @@ Then use general build instructions, but instead of `cmake ..`, use the followin
             -DBLAS_LIBRARIES="-lmkl_em64t -liomp5 -lpthread -lm" \
             -DLAPACK_LIBRARIES=-lmkl_em64t ..
 
-# Instructions for building on the VSC3
 
-The VSC3 has a module system. So please check that the right modules are loaded.
-The following was reported to work with the Intel Compiler:
+Installation on the VSC3
+------------------------
+
+The VSC3 has a module system. So please check that the right modules are loaded. The following was reported to work with the Intel Compiler:
 
 Load modules:
 
     $ module purge
-    $ module load intel/17 intel-mpi/2017 intel-mkl/2017 mpioff/1.0 fftw/3.3.4-DP \
-                  hdf5/1.8.14-SERIAL nfft/3.3.2 python/2.7 mpi4py/2.0.0 numpy/1.12.0 \
-                  h5py/2.7.0 scipy/0.18.0
+    $ module load gcc/7.2 intel-mpi/2018 intel-mkl/2018 python/3.6 \
+        numpy/1.15.4 scipy/1.3.1 fftw/3.3.7-DP nfft/3.5.1 cmake/3.9.6 \
+        mpi4py/3.0.0 hdf5/1.8.18-SERIAL h5py/2.10.0
 
-Then use general build instructions, but instead of `cmake ..`, use the following:
+Then use general build instructions.
 
-    $ cmake -DMPI_CXX_COMPILER=mpiicpc -DMPI_Fortran_COMPILER=mpiifort \
-            -DNFFT_LIBRARIES=$VSC_NFFT_LIB/libnfft3.so ..
 
-# SuperMUC(LRZ München)
+Installation on the VSC4
+------------------------
+
+The VSC4 has a module system. So please check that the right modules are loaded. The following was reported to work with the Intel Compiler:
+
+Load modules:
+
+    $ module purge
+    $ spack load -r py-scipy@1.3.1 ^/q3l33ct
+    $ spack load -r nfft@3.4.1%intel
+    $ spack load -r py-h5py@2.9.0
+    $ spack load cmake@3.15.1%intel@19.0.5.281
+    $ module load intel/19.0.5
+
+Then use general build instructions.
+
+Installation on the SuperMUC(LRZ München)
+-----------------------------------------
+
 You have to download and compile NFFT for yourself, the installer can't do this for you on the supermuc.
-Additionally:
-Modules:
+
+Additionally: Modules:
 
 1) admin/1.0   2) tempdir/1.0   3) lrztools/1.0   4) intel/17.0   5) mkl/2017   6) poe/1.4   7) lrz/default   8) cmake/3.4   9) szip/2.1  10) hdf5/serial/1.8.15  11) python/2.7_anaconda_mpi  12) git/latest  13) fftw/serial/3.3
 
@@ -189,7 +218,9 @@ fix the LD_LIBRARY_PATH:
 
     $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/lib/
 
-# Installing on Anaconda
+
+Installing on Anaconda
+======================
 
 Installing under Anaconda, one has to be careful to set the correct paths for compilers.
 
