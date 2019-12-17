@@ -205,9 +205,11 @@ Installation on the SuperMUC(LRZ München)
 
 You have to download and compile NFFT for yourself, the installer can't do this for you on the supermuc.
 
-Additionally: Modules:
+Modules to be loaded:
 
-1) admin/1.0   2) tempdir/1.0   3) lrztools/1.0   4) intel/17.0   5) mkl/2017   6) poe/1.4   7) lrz/default   8) cmake/3.4   9) szip/2.1  10) hdf5/serial/1.8.15  11) python/2.7_anaconda_mpi  12) git/latest  13) fftw/serial/3.3
+    1) admin/1.0   2) tempdir/1.0   3) lrztools/1.0   4) intel/17.0   5) mkl/2017   6) poe/1.4
+    7) lrz/default   8) cmake/3.4   9) szip/2.1  10) hdf5/serial/1.8.15  11) python/2.7_anaconda_mpi
+    12) git/latest  13) fftw/serial/3.3
 
 Compilation of NFFT:
 
