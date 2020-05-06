@@ -187,18 +187,27 @@ Then use general build instructions.
 Installation on the VSC4
 ------------------------
 
-The VSC4 has a module system. So please check that the right modules are loaded. The following was reported to work with the Intel Compiler:
+As of May 6, 2020 the following procedure works for recent versions:
 
-Load modules:
+(1) Load the following modules
 
     $ module purge
-    $ spack load -r py-scipy@1.3.1 ^/q3l33ct
-    $ spack load -r nfft@3.4.1%intel
-    $ spack load -r py-h5py@2.9.0
-    $ spack load cmake@3.15.1%intel@19.0.5.281
     $ module load intel/19.0.5
+    $ module load intel-mpi/2019
+    $ module load intel-mkl/2019
+    $ module load cmake/3.15.1-intel-19.0.5.281-zbb4n77
+    $ module load fftw/3.3.8-intel-19.0.5.281-un2sutg
+    $ module load nfft/3.4.1-intel-19.0.5.281-eozsw4a
 
-Then use general build instructions.
+(2) Install [anaconda3](https://repo.anaconda.com/archive/Anaconda3-2020.02-Linux-x86_64.sh).
+Here, make sure to say "yes" when the installer asks whether to initialize anaconda in the .bashrc.
+
+(3) Install mpi4py (importantly, the MPI module has to be loaded before)
+
+    $ conda install mpi4py
+
+(4) Use generic build instructions, no additional flags required.
+
 
 Installation on the SuperMUC(LRZ München)
 -----------------------------------------
