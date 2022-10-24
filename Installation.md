@@ -192,12 +192,12 @@ As of May 6, 2020 the following procedure works for recent versions:
 (1) Load the following modules
 
     $ module purge
-    $ module load intel/19.0.5
+    $ module load intel/19.1.3
     $ module load intel-mpi/2019
     $ module load intel-mkl/2019
-    $ module load cmake/3.15.1-intel-19.0.5.281-zbb4n77
-    $ module load fftw/3.3.8-intel-19.0.5.281-un2sutg
-    $ module load nfft/3.4.1-intel-19.0.5.281-eozsw4a
+    $ module load fftw/3.3.10-intel-19.1.3.304-kcawvtk
+    $ module load nfft/3.4.1-intel-19.1.3.304-zgvk5zw
+    $ module load cmake
 
 (2) Install [anaconda3](https://repo.anaconda.com/archive/Anaconda3-2020.02-Linux-x86_64.sh).
 Here, make sure to say "yes" when the installer asks whether to initialize anaconda in the .bashrc.
