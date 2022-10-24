@@ -205,6 +205,7 @@ Here, make sure to say "yes" when the installer asks whether to initialize anaco
 (3) Install mpi4py (importantly, the MPI module has to be loaded before)
 
     $ conda install mpi4py
+    $ conda install scipy h5py configobj
 
 (4) Use generic build instructions, no additional flags required.
 
